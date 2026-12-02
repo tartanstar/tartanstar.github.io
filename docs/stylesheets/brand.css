@@ -1,0 +1,39 @@
+/* CMU brand colors: https://brand.cmu.edu/visual-identity/colors */
+
+:root {
+  --cmu-carnegie-red: #c41230;
+  --cmu-black: #000000;
+  --cmu-iron-gray: #6d6e71;
+  --cmu-steel-gray: #e0e0e0;
+  --cmu-white: #ffffff;
+
+  --cmu-scots-rose: #ef3a47;
+  --cmu-skibo-red: #941120;
+
+  --cmu-gold-thread: #fdb515;
+  --cmu-green-thread: #009647;
+  --cmu-teal-thread: #008f91;
+  --cmu-sky-blue: #007bc0;
+  --cmu-blue-thread: #043673;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--cmu-carnegie-red);
+  --md-primary-fg-color--light: var(--cmu-scots-rose);
+  --md-primary-fg-color--dark: var(--cmu-skibo-red);
+  --md-primary-bg-color: var(--cmu-white);
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.75);
+  --md-typeset-a-color: var(--cmu-sky-blue);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--cmu-green-thread);
+  --md-accent-fg-color--transparent: rgba(0, 150, 71, 0.1);
+  --md-accent-bg-color: var(--cmu-white);
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+/* Sky blue links are hard to read on the dark background. */
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-typeset-a-color: var(--cmu-gold-thread);
+}

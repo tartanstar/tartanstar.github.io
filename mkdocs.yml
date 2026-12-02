@@ -1,0 +1,64 @@
+site_name: Tartan*
+site_url: https://tartanstar.github.io/
+repo_url: https://github.com/RadarML/tartanstar
+repo_name: RadarML/tartanstar
+# Everything except the landing page lives in the docs site.
+nav:
+  - Home: index.md
+  - Dataset: https://radarml.github.io/tartanstar/dataset/
+  - Tartan* SDK: https://radarml.github.io/tartanstar/sdk/
+  - Data Processing: https://radarml.github.io/tartanstar/raw/
+
+watch:
+  - docs
+  - overrides
+
+extra_css:
+  - stylesheets/brand.css
+  - stylesheets/footer.css
+  - stylesheets/landing.css
+
+theme:
+  name: material
+  variant: classic
+  custom_dir: overrides
+  favicon: images/favicon.png
+  icon:
+    logo: material/death-star-variant
+  features:
+    - navigation.instant
+    - navigation.tabs
+  palette:
+  - media: "(prefers-color-scheme)"
+    toggle:
+      icon: material/brightness-auto
+      name: Switch to light mode
+  - media: "(prefers-color-scheme: light)"
+    scheme: default
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/weather-sunny
+      name: Switch to dark mode
+  - media: "(prefers-color-scheme: dark)"
+    scheme: slate
+    primary: custom
+    accent: custom
+    toggle:
+      icon: material/weather-night
+      name: Switch to system preference
+
+# Search would only index this one page.
+plugins:
+  - search:
+      enabled: false
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - admonition

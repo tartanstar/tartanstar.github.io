@@ -1,0 +1,217 @@
+.ts-hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--cmu-white);
+  background: linear-gradient(
+    135deg,
+    var(--cmu-skibo-red),
+    var(--cmu-carnegie-red)
+  );
+}
+
+.ts-hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Posters replace videos on phones and with reduced motion (see below). */
+video + .ts-poster {
+  display: none;
+}
+
+.ts-hero--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 14, 0.8) 0%,
+    rgba(12, 12, 14, 0.55) 40%,
+    rgba(12, 12, 14, 0.12) 75%,
+    rgba(12, 12, 14, 0) 100%
+  );
+}
+
+.ts-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(18rem, 45vh, 30rem);
+  padding: 3rem 0.8rem;
+}
+
+.ts-hero .ts-hero__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.ts-hero .ts-hero__tagline {
+  max-width: 34rem;
+  margin: 0 0 1.4rem;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.ts-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ts-hero .md-button {
+  margin: 0;
+  color: var(--cmu-white);
+  border-color: var(--cmu-white);
+}
+
+.ts-hero .md-button--primary {
+  color: var(--cmu-carnegie-red);
+  background-color: var(--cmu-white);
+}
+
+.ts-hero .md-button:hover,
+.ts-hero .md-button:focus {
+  color: var(--cmu-black);
+  background-color: var(--cmu-gold-thread);
+  border-color: var(--cmu-gold-thread);
+}
+
+.ts-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.8rem;
+  margin: 0 0 2rem;
+}
+
+.ts-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  background-color: var(--md-default-fg-color--lightest);
+  box-shadow: var(--md-shadow-z1);
+  transition: box-shadow 125ms, transform 125ms;
+}
+
+a.ts-tile:hover,
+a.ts-tile:focus {
+  box-shadow: var(--md-shadow-z2);
+  transform: translateY(-0.1rem);
+}
+
+.ts-tile__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ts-tile--placeholder {
+  --ts-tile-color: var(--cmu-carnegie-red);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ts-tile-color) 72%, black),
+    var(--ts-tile-color)
+  );
+}
+
+.ts-tile--placeholder:nth-child(6n + 2) {
+  --ts-tile-color: var(--cmu-gold-thread);
+}
+
+.ts-tile--placeholder:nth-child(6n + 3) {
+  --ts-tile-color: var(--cmu-green-thread);
+}
+
+.ts-tile--placeholder:nth-child(6n + 4) {
+  --ts-tile-color: var(--cmu-teal-thread);
+}
+
+.ts-tile--placeholder:nth-child(6n + 5) {
+  --ts-tile-color: var(--cmu-sky-blue);
+}
+
+.ts-tile--placeholder:nth-child(6n + 6) {
+  --ts-tile-color: var(--cmu-blue-thread);
+}
+
+.ts-tile__icon {
+  margin-bottom: 1.2rem;
+  color: var(--md-primary-bg-color);
+  opacity: 0.85;
+}
+
+.ts-tile__icon svg {
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: currentColor;
+}
+
+.ts-tile__label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.2rem 0.6rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+.ts-landing > h2:first-child {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .ts-hero video.ts-hero__media {
+    display: none;
+  }
+
+  .ts-hero video + .ts-poster {
+    display: block;
+  }
+
+  .ts-hero--media::after {
+    background: rgba(12, 12, 14, 0.55);
+  }
+
+  .ts-hero__inner {
+    min-height: 0;
+    padding: 2.4rem 0.8rem;
+  }
+
+  .ts-gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-hero video.ts-hero__media,
+  .ts-tile video.ts-tile__media {
+    display: none;
+  }
+
+  video + .ts-poster {
+    display: block;
+  }
+
+  a.ts-tile:hover,
+  a.ts-tile:focus {
+    transform: none;
+  }
+}

@@ -1,0 +1,98 @@
+.ts-footer {
+  --ts-footer-logo-height: 1.2rem;
+
+  background: var(--md-footer-bg-color--dark);
+}
+
+.ts-footer__inner {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ts-footer-logo-height) * 1.33);
+  padding: calc(var(--ts-footer-logo-height) * 0.89) 0.8rem;
+}
+
+.ts-footer__group {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ts-footer-logo-height) * 0.83);
+}
+
+.ts-footer__divider {
+  align-self: stretch;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.ts-footer__link {
+  display: flex;
+  border-radius: 0.1rem;
+  transition: opacity 125ms;
+}
+
+.ts-footer__link:hover {
+  opacity: 0.6;
+}
+
+.ts-footer__link:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 0.2rem;
+}
+
+.ts-footer__img {
+  display: block;
+  width: auto;
+  height: var(--ts-footer-logo-height);
+}
+
+/* AirLab's wordmark is wide; scale it down to match the other logos. */
+.ts-footer__link--airlab .ts-footer__img {
+  height: calc(var(--ts-footer-logo-height) * 0.62);
+}
+
+.ts-footer__links {
+  margin-left: auto;
+}
+
+.ts-footer__links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ts-footer-logo-height) * 0.83);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ts-footer__text-link {
+  font-size: 0.7rem;
+  color: var(--md-footer-fg-color--light);
+  transition: color 125ms;
+}
+
+.ts-footer__text-link:hover,
+.ts-footer__text-link:focus-visible {
+  color: var(--md-footer-fg-color);
+}
+
+.ts-footer__text-link:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 0.2rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .ts-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--ts-footer-logo-height) * 0.67);
+    padding: calc(var(--ts-footer-logo-height) * 0.78) 1rem;
+  }
+
+  .ts-footer__links {
+    margin-left: 0;
+  }
+
+  .ts-footer__divider {
+    align-self: flex-start;
+    width: calc(var(--ts-footer-logo-height) * 2.22);
+    height: 1px;
+  }
+}

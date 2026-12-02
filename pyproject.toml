@@ -1,0 +1,13 @@
+[project]
+name = "tartanstar-site"
+version = "0.1.0"
+description = "Tartan* landing page"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "zensical >= 0.0.74",
+]
+
+# Not a Python package; uv only manages the build environment.
+[tool.uv]
+package = false
