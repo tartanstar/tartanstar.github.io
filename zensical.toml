@@ -1,0 +1,69 @@
+[project]
+site_name = "Tartan*"
+site_url = "https://tartanstar.github.io/"
+repo_url = "https://github.com/RadarML/tartanstar"
+repo_name = "RadarML/tartanstar"
+
+# Everything except the landing page lives in the docs site.
+nav = [
+  { "Home" = "index.md" },
+  { "Dataset" = "https://radarml.github.io/tartanstar/dataset/" },
+  { "Tartan* SDK" = "https://radarml.github.io/tartanstar/sdk/" },
+  { "Data Processing" = "https://radarml.github.io/tartanstar/raw/" },
+]
+
+watch = ["docs", "overrides"]
+
+extra_css = [
+  "stylesheets/brand.css",
+  "stylesheets/header.css",
+  "stylesheets/footer.css",
+  "stylesheets/landing.css",
+]
+
+[project.theme]
+variant = "classic"
+custom_dir = "overrides"
+# Favicon set from the branding repo's tartanstar kit (web/); overrides/main.html
+# adds icon.svg, the Apple touch icon and the manifest.
+favicon = "favicon.ico"
+# The header is Carnegie Red, so it takes the all-white wordmark, which also
+# replaces the site name (see stylesheets/header.css).
+logo = "images/logo/tartanstar-wordmark-mono-dark.svg"
+features = [
+  "navigation.instant",
+  "navigation.tabs",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "material/brightness-auto"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to system preference"
+
+# Search would only index this one page.
+[project.plugins.search]
+enabled = false
+
+[project.markdown_extensions]
+toc.permalink = true
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+attr_list = {}
+md_in_html = {}
+admonition = {}

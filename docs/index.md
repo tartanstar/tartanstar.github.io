@@ -13,11 +13,14 @@ hero:
   # video: videos/hero
   poster: images/hero-mosaic-placeholder.webp
   buttons:
-    - text: Explore the dataset
-      link: https://radarml.github.io/tartanstar/dataset/
+    # TODO: placeholder; replace with the paper's URL.
+    - text: Read the paper
+      link: https://arxiv.org/abs/XXXX.XXXXX
       primary: true
-    - text: Tartan* SDK
-      link: https://radarml.github.io/tartanstar/sdk/
+    - text: Read the documentation
+      link: https://radarml.github.io/tartanstar/dataset
+      primary: true
+
 # Each tile shows its `video`, else its `image`, else its `icon`.
 gallery:
   - label: Lidar

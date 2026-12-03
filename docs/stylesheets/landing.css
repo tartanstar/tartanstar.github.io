@@ -54,6 +54,13 @@ video + .ts-poster {
   color: inherit;
 }
 
+/* Outranks Material's `.md-typeset img { height: auto }`. */
+.ts-hero .ts-hero__wordmark {
+  display: block;
+  width: auto;
+  height: 1em;
+}
+
 .ts-hero .ts-hero__tagline {
   max-width: 34rem;
   margin: 0 0 1.4rem;

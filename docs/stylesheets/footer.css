@@ -63,9 +63,18 @@
 }
 
 .ts-footer__text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   font-size: 0.7rem;
   color: var(--md-footer-fg-color--light);
   transition: color 125ms;
+}
+
+.ts-footer__text-logo {
+  display: block;
+  width: auto;
+  height: 1rem;
 }
 
 .ts-footer__text-link:hover,

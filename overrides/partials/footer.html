@@ -1,8 +1,7 @@
 {#- The theme's partials/footer.html, with its copyright bar replaced by .ts-footer. -#}
 
 {% set footer_links = [
-  {"name": "Docs", "url": "https://radarml.github.io/tartanstar/"},
-  {"name": "RadarML", "url": "https://radarml.github.io/"},
+  {"name": "RadarML", "url": "https://radarml.github.io/", "logo": "radarml.svg"},
 ] %}
 
 {% macro logo(name, alt) -%}
@@ -82,7 +81,14 @@
       <nav class="ts-footer__links" aria-label="Related sites">
         <ul>
           {% for item in footer_links %}
-            <li><a class="ts-footer__text-link" href="{{ item.url }}">{{ item.name }}</a></li>
+            <li>
+              <a class="ts-footer__text-link" href="{{ item.url }}">
+                {%- if item.logo -%}
+                  <img class="ts-footer__text-logo"
+                    src="{{ ('images/footer/' ~ item.logo) | url }}" alt="" aria-hidden="true">
+                {%- endif -%}
+                {{ item.name }}</a>
+            </li>
           {% endfor %}
         </ul>
       </nav>

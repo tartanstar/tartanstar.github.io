@@ -1,0 +1,34 @@
+/* The logo is the tartan* wordmark, so it stands in for the site name. */
+
+/* Hide the site name, but keep its box: it pushes the controls right. */
+.md-header__title .md-header__ellipsis {
+  visibility: hidden;
+}
+
+/* The asterisk is the top of the image, so a centred wordmark looks pressed
+   against the top edge; nudge it down for more room above. */
+.md-header__button.md-logo img {
+  height: 0.8rem;
+  transform: translateY(0.05rem);
+}
+
+/* Material hides the header logo on narrow screens; keep it, after the menu
+   button. */
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo {
+    display: inline-block;
+  }
+
+  .md-header__button[for="__drawer"] {
+    order: -1;
+  }
+}
+
+/* Drawer title: show the wordmark alone, without the site name text. */
+.md-nav--primary > .md-nav__title[for="__drawer"] {
+  color: transparent;
+}
+
+.md-nav--primary > .md-nav__title .md-nav__button.md-logo img {
+  height: 1.6rem;
+}

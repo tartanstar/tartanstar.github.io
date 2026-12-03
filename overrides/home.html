@@ -26,7 +26,15 @@
           src="{{ media(hero.poster) }}" alt="" aria-hidden="true">
       {% endif %}
       <div class="ts-hero__inner md-grid md-typeset">
-        <h1 class="ts-hero__title">{{ hero.title | d(config.site_name) }}</h1>
+        {#- Red asterisk over a photo; all white on the plain red gradient. -#}
+        {% set wordmark = "tartanstar-wordmark-dark.svg"
+          if hero.video or hero.poster
+          else "tartanstar-wordmark-mono-dark.svg" %}
+        <h1 class="ts-hero__title">
+          <img class="ts-hero__wordmark"
+            src="{{ media('images/logo/' ~ wordmark) }}"
+            alt="{{ hero.title | d(config.site_name) }}">
+        </h1>
         {% if hero.tagline %}
           <p class="ts-hero__tagline">{{ hero.tagline }}</p>
         {% endif %}
