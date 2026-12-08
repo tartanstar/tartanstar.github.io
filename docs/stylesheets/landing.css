@@ -15,6 +15,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Anchor the mosaic's last row to the bottom edge, so any partial row
+     is cut at the top instead. */
+  object-position: center bottom;
 }
 
 /* Posters replace videos on phones and with reduced motion (see below). */
@@ -22,16 +25,24 @@ video + .ts-poster {
   display: none;
 }
 
+/* A solid shade behind the text, which starts fading `--lead` before the
+   text ends and fades over `--fade`. The text ends `--text` from the left
+   of the centered `.md-grid` (61rem wide): `.ts-hero__inner`'s padding plus
+   the tagline's `max-width`. */
 .ts-hero--media::after {
+  --shade: rgba(12, 12, 14, 0.8);
+  --floor: rgba(12, 12, 14, 0.15);
+  --text: 34.8rem;
+  --lead: 6rem;
+  --fade: 24rem;
+  --start: max(var(--text), 50% - 30.5rem + var(--text)) - var(--lead);
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(12, 12, 14, 0.8) 0%,
-    rgba(12, 12, 14, 0.55) 40%,
-    rgba(12, 12, 14, 0.12) 75%,
-    rgba(12, 12, 14, 0) 100%
+    var(--shade) calc(var(--start)),
+    var(--floor) calc(var(--start) + var(--fade))
   );
 }
 
@@ -190,10 +201,6 @@ a.ts-tile:focus {
 
   .ts-hero video + .ts-poster {
     display: block;
-  }
-
-  .ts-hero--media::after {
-    background: rgba(12, 12, 14, 0.55);
   }
 
   .ts-hero__inner {

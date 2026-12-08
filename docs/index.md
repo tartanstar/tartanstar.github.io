@@ -11,7 +11,7 @@ hero:
     lidar, stereo RGB, mmWave radar, thermal, and event cameras.
   # Paths are relative to docs/. `video` needs both .webm and .mp4.
   # video: videos/hero
-  poster: images/hero-mosaic-placeholder.webp
+  poster: images/hero-mosaic.webp
   buttons:
     # TODO: placeholder; replace with the paper's URL.
     - text: Read the paper
@@ -19,7 +19,7 @@ hero:
       primary: true
     - text: Read the documentation
       link: https://radarml.github.io/tartanstar/dataset
-      primary: true
+      primary: false
 
 # Each tile shows its `video`, else its `image`, else its `icon`.
 gallery:
@@ -42,21 +42,3 @@ gallery:
     icon: material/crosshairs-gps
     link: https://radarml.github.io/tartanstar/format/imu/
 ---
-
-## Get Started
-
-<div class="grid cards" markdown>
-
-- :material-database: **[Dataset](https://radarml.github.io/tartanstar/dataset/)**
-
-    Sensors, recording setup, and the processed [data format](https://radarml.github.io/tartanstar/format/).
-
-- :material-console: **[Tartan* SDK](https://radarml.github.io/tartanstar/sdk/)**
-
-    Load traces, apply transforms, and visualize data with the CLI and [Rerun viewer](https://radarml.github.io/tartanstar/cli/rerun/).
-
-- :material-harddisk: **[Data Processing](https://radarml.github.io/tartanstar/raw/)**
-
-    How raw recordings are [extracted](https://radarml.github.io/tartanstar/extract/) and [processed](https://radarml.github.io/tartanstar/processing/) into the dataset.
-
-</div>
