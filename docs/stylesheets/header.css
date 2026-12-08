@@ -5,10 +5,13 @@
   visibility: hidden;
 }
 
-/* The asterisk is the top of the image, so a centred wordmark looks pressed
-   against the top edge; nudge it down for more room above. */
+/* The wordmark's box is 0.804 em of its type size tall (top of the
+   asterisk to just below the baseline), so this sets `Tartan` at the header
+   title's 0.9rem, the same as the header of the docs site. The asterisk is
+   the top of the image, so a centred wordmark looks pressed against the top
+   edge; nudge it down for more room above. */
 .md-header__button.md-logo img {
-  height: 0.8rem;
+  height: calc(0.9rem * 0.804);
   transform: translateY(0.05rem);
 }
 
