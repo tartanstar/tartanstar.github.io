@@ -1,7 +1,6 @@
-{#- Landing page: a hero, then a list of sections, from the page's front
-    matter. Each section has a `type`, rendered by
-    `partials/home/<type>.html` with the section as `section`; the
-    optional `id`, `title` and `lead` are common to every type. -#}
+{#- Landing page: the hero, from the page's `hero` front matter, under the
+    tabs; then the page body, whose sections are rendered by macros (see
+    main.py). -#}
 {% extends "main.html" %}
 
 {% block tabs %}
@@ -13,24 +12,5 @@
 {% endblock %}
 
 {% block content %}
-  {% set sections = page.meta.sections or [] %}
-  {% for section in sections %}
-    <section class="ts-section ts-section--{{ section.type }}"
-      {%- if section.id %} id="{{ section.id }}"{% endif %}>
-      {% if section.title %}
-        <h2 class="ts-section__title">{{ section.title }}</h2>
-      {% endif %}
-      {% if section.lead %}
-        <p class="ts-section__lead">{{ section.lead }}</p>
-      {% endif %}
-      {% include "partials/home/" ~ section.type ~ ".html" %}
-    </section>
-  {% endfor %}
-  {#- Without a `content` section, the Markdown body (if any) goes last. -#}
-  {% if page.content | trim
-    and not (sections | selectattr("type", "equalto", "content") | list) %}
-    <section class="ts-section ts-section--content">
-      {% include "partials/home/content.html" %}
-    </section>
-  {% endif %}
+  {{ page.content }}
 {% endblock %}

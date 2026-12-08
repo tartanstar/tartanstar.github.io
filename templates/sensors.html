@@ -7,12 +7,13 @@
     and highlights what belongs to the checked one. It needs no JavaScript,
     so it also survives instant navigation.
 
-    `section` has `photo` and `alt` (paths relative to `docs/`), `default`
-    (the sensor selected at first; else the first), `scenes` (the examples'
-    alt text, in order), and `sensors`, each with:
+    `section` is data/sensors.yaml (see main.py), with `photo` and `alt`
+    (paths relative to `docs/`), `default` (the sensor selected at first;
+    else the first), `scenes` (the examples' alt text, in order), and
+    `sensors`, each with:
 
     - `id`, `name`, `color` (a `--cmu-*` brand color, without the prefix)
-      and `on` (text color on it), and optionally `mark` (in place of its
+      and `text` (text color on it), and optionally `mark` (in place of its
       number) and `label` (true for a label rather than a sensor);
     - its outline on the photo, in a 1000 x 1000 frame: `circles` (`[x, y,
       r]` each) or `rect` (`[x, y, width, height]`), and `badge` (`[x, y]`,
@@ -20,10 +21,10 @@
       chips;
     - `model` and optionally `link` (its product page), `specs` (`k`, `v`)
       and `docs` (its data format documentation);
-    - either `examples` (one image per scene) or `plot` (a template to
-      inline), and optionally a legend: `classes` (`name` and `color` of
-      each, as swatches) or `ramp` (`from` and `to`, the ends of a colormap
-      bar, and its `colors` from end to end). -#}
+    - either `examples` (one image per scene) or `plot` (a template in
+      `templates/` to inline), and optionally a legend: `classes` (`name`
+      and `color` of each, as swatches) or `ramp` (`from` and `to`, the
+      ends of a colormap bar, and its `colors` from end to end). -#}
 {% set sensors = section.sensors %}
 {% set selected = section.default or sensors[0].id %}
 <style>
@@ -105,7 +106,7 @@
             aria-hidden="true"
             style="left: {{ s.badge[0] / 10 }}%; top: {{ s.badge[1] / 10 }}%;
               --ts-sensor-color: var(--cmu-{{ s.color }});
-              --ts-sensor-on: var(--cmu-{{ s.on }})">
+              --ts-sensor-on: var(--cmu-{{ s.text }})">
             {{- s.mark or loop.index -}}
           </label>
         {% endif %}
@@ -115,7 +116,7 @@
       {% for s in sensors %}
         <label class="ts-sensors__chip" for="ts-sensor-{{ s.id }}"
           style="--ts-sensor-color: var(--cmu-{{ s.color }});
-            --ts-sensor-on: var(--cmu-{{ s.on }})">
+            --ts-sensor-on: var(--cmu-{{ s.text }})">
           <span class="ts-sensors__dot">{{ s.mark or loop.index }}</span>
           {{- s.name -}}
         </label>
