@@ -25,6 +25,10 @@ hero:
 # button above), and confirm the title and year.
 ---
 
+## At a glance { #glance }
+
+{{ section("glance") }}
+
 ## Explore the sensors { #sensors }
 
 Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with underexplored sensing modalities, including mmWave radar with raw time signals and a continuous-chirp modulation, high-resolution stereo thermal cameras, and high resolution, high event-rate stereo event cameras. We also provide rich pseudo-labels (stereo depth, panoptic segmentation, human pose), baseline trajectories (up to 4.8km in length) from a state-of-the-art lidar-visual-inertial SLAM system, and terrestrial laser scans for select sequences.

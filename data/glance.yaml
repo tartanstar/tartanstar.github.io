@@ -1,0 +1,56 @@
+# "At a glance" section of the landing page, rendered by
+# templates/glance.html (see there for the fields).
+name: Tartan*
+hours: 109
+
+# Datasets each sized by hours against Tartan*'s, and placed just outside its
+# circle at `angle` (degrees; 0 is right, positive is down). The colors are
+# darkened brand colors, so the hours inside pass contrast.
+comparisons:
+  - ratio: 182×
+    modality: radar, thermal and event together
+    name: DSERT-RoLL
+    hours: 0.6
+    note: >-
+      the largest existing dataset with radar, stereo thermal, and stereo
+      event cameras
+    color: "#424242"
+    angle: -55.2
+  - ratio: 23.1×
+    modality: stereo thermal cameras
+    name: TartanRGBT
+    hours: 4.7
+    color: "#006769"
+    angle: -20
+  - ratio: 3.8×
+    modality: raw radar time signals
+    name: I/Q-1M
+    hours: 29
+    color: "#006c33"
+    angle: 10.8
+  - ratio: 1.8×
+    modality: stereo event cameras
+    name: Octosense
+    hours: 59
+    color: "#00598a"
+    angle: 56.1
+
+# `icon` is a theme icon, as in zensical.toml; `text` may contain HTML.
+features:
+  - icon: material/clock-outline
+    title: Hardware time sync
+    text: >-
+      All cameras share a common hardware trigger. Lidar and IMU are
+      synchronized with PTP and PPS, respectively.
+  - icon: material/waveform
+    title: Raw data
+    text: >-
+      The Tartan* dataset includes radar time signals, 16-bit radiometric
+      thermal images, and raw event streams.
+  - icon: material/lock-open-outline
+    title: Open Source
+    text: >-
+      Data under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>;
+      SDK under the
+      <a href="https://opensource.org/license/mit">MIT license</a>.
