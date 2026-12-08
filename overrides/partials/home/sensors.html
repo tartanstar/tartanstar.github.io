@@ -1,0 +1,179 @@
+{#- Sensors section: a photo of the rig with each sensor outlined and
+    numbered, a row of chips repeating them (and adding the labels, which
+    are lettered), and the selected one's details.
+
+    Selection is CSS-only, as in Material's content tabs: one radio per
+    sensor precedes the rig and the details, and the `<style>` below shows
+    and highlights what belongs to the checked one. It needs no JavaScript,
+    so it also survives instant navigation.
+
+    `section` has `photo` and `alt` (paths relative to `docs/`), `default`
+    (the sensor selected at first; else the first), `scenes` (the examples'
+    alt text, in order), and `sensors`, each with:
+
+    - `id`, `name`, `color` (a `--cmu-*` brand color, without the prefix)
+      and `on` (text color on it), and optionally `mark` (in place of its
+      number) and `label` (true for a label rather than a sensor);
+    - its outline on the photo, in a 1000 x 1000 frame: `circles` (`[x, y,
+      r]` each) or `rect` (`[x, y, width, height]`), and `badge` (`[x, y]`,
+      the center of its number); a sensor with none of these is only in the
+      chips;
+    - `model` and optionally `link` (its product page), `specs` (`k`, `v`)
+      and `docs` (its data format documentation);
+    - either `examples` (one image per scene) or `plot` (a template to
+      inline), and optionally a legend: `classes` (`name` and `color` of
+      each, as swatches) or `ramp` (`from` and `to`, the ends of a colormap
+      bar, and its `colors` from end to end). -#}
+{% set sensors = section.sensors %}
+{% set selected = section.default or sensors[0].id %}
+<style>
+  {%- for s in sensors %}
+  {%- set input = "#ts-sensor-" ~ s.id %}
+  {%- set label = '[for="ts-sensor-' ~ s.id ~ '"]' %}
+  {%- set ring = ".ts-sensors__ring--" ~ s.id %}
+  {{ input }}:checked ~ .ts-sensors__details .ts-sensor--{{ s.id }} {
+    display: block;
+  }
+  {{ input }}:checked ~ .ts-sensors__rig {{ ring }} .ts-sensors__line {
+    stroke: var(--ts-sensor-color);
+    stroke-opacity: 1;
+    stroke-width: 3px;
+  }
+  {{ input }}:checked ~ .ts-sensors__rig .ts-sensors__badge{{ label }} {
+    color: var(--ts-sensor-on);
+    background-color: var(--ts-sensor-color);
+  }
+  {{ input }}:checked ~ .ts-sensors__rig .ts-sensors__chip{{ label }} {
+    background-color:
+      color-mix(in srgb, var(--ts-sensor-color) 12%, transparent);
+    border-color: var(--ts-sensor-color);
+  }
+  {{ input }}:focus-visible ~ .ts-sensors__rig .ts-sensors__chip{{ label }} {
+    outline: 0.1rem solid var(--cmu-gold-thread);
+    outline-offset: 0.15rem;
+  }
+  {%- endfor %}
+</style>
+<div class="ts-sensors">
+  {% for s in sensors %}
+    <input class="ts-sensors__input" type="radio" name="ts-sensor"
+      id="ts-sensor-{{ s.id }}" {% if s.id == selected %}checked{% endif %}>
+  {% endfor %}
+
+  <div class="ts-sensors__rig">
+    <div class="ts-sensors__photo">
+      <img src="{{ section.photo | url }}" alt="{{ section.alt }}">
+      <svg class="ts-sensors__rings" viewBox="0 0 1000 1000"
+        aria-hidden="true">
+        {% for s in sensors if s.circles or s.rect %}
+          <g class="ts-sensors__ring ts-sensors__ring--{{ s.id }}"
+            style="--ts-sensor-color: var(--cmu-{{ s.color }})">
+            {% for c in s.circles or [] %}
+              <circle class="ts-sensors__line"
+                cx="{{ c[0] }}" cy="{{ c[1] }}" r="{{ c[2] }}"/>
+            {% endfor %}
+            {% if s.rect %}
+              {% set r = s.rect %}
+              <rect class="ts-sensors__line" x="{{ r[0] }}" y="{{ r[1] }}"
+                width="{{ r[2] }}" height="{{ r[3] }}" rx="20"/>
+            {% endif %}
+          </g>
+        {% endfor %}
+      </svg>
+      {#- The chips name the radios; the outlines and badges on the photo
+          repeat them for the pointer. -#}
+      {% for s in sensors %}
+        {% for c in s.circles or [] %}
+          <label class="ts-sensors__hit" for="ts-sensor-{{ s.id }}"
+            aria-hidden="true"
+            style="left: {{ (c[0] - c[2]) / 10 }}%;
+              top: {{ (c[1] - c[2]) / 10 }}%;
+              width: {{ c[2] / 5 }}%; height: {{ c[2] / 5 }}%;
+              border-radius: 50%"></label>
+        {% endfor %}
+        {% if s.rect %}
+          <label class="ts-sensors__hit" for="ts-sensor-{{ s.id }}"
+            aria-hidden="true"
+            style="left: {{ s.rect[0] / 10 }}%; top: {{ s.rect[1] / 10 }}%;
+              width: {{ s.rect[2] / 10 }}%; height: {{ s.rect[3] / 10 }}%;
+              border-radius: 0.3rem"></label>
+        {% endif %}
+      {% endfor %}
+      {% for s in sensors %}
+        {% if s.badge %}
+          <label class="ts-sensors__badge" for="ts-sensor-{{ s.id }}"
+            aria-hidden="true"
+            style="left: {{ s.badge[0] / 10 }}%; top: {{ s.badge[1] / 10 }}%;
+              --ts-sensor-color: var(--cmu-{{ s.color }});
+              --ts-sensor-on: var(--cmu-{{ s.on }})">
+            {{- s.mark or loop.index -}}
+          </label>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="ts-sensors__chips">
+      {% for s in sensors %}
+        <label class="ts-sensors__chip" for="ts-sensor-{{ s.id }}"
+          style="--ts-sensor-color: var(--cmu-{{ s.color }});
+            --ts-sensor-on: var(--cmu-{{ s.on }})">
+          <span class="ts-sensors__dot">{{ s.mark or loop.index }}</span>
+          {{- s.name -}}
+        </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="ts-sensors__details">
+    {% for s in sensors %}
+      <div class="ts-sensor ts-sensor--{{ s.id }}">
+        <h3 class="ts-sensor__name">{{ s.name }}</h3>
+        <dl class="ts-sensor__specs">
+          <div>
+            <dt>{{ "Model" if s.label else "Sensor" }}</dt>
+            <dd>
+              {%- if s.link %}<a href="{{ s.link }}">{{ s.model }}</a>
+              {%- else %}{{ s.model }}{% endif -%}
+            </dd>
+          </div>
+          {% for spec in s.specs %}
+            <div>
+              <dt>{{ spec.k }}</dt>
+              <dd>{{ spec.v }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+        <a class="ts-sensor__docs" href="{{ s.docs }}">
+          {{ "Label" if s.label else "Sensor" }} documentation →
+        </a>
+        {% if s.examples %}
+          <div class="ts-sensor__examples">
+            {% for src in s.examples %}
+              {#- Lazy images in the hidden sensors load once shown. -#}
+              <img src="{{ src | url }}" loading="lazy"
+                alt="{{ s.name }}: {{ section.scenes[loop.index0] }}">
+            {% endfor %}
+          </div>
+        {% elif s.plot %}
+          <div class="ts-sensor__plot">{% include s.plot %}</div>
+        {% endif %}
+        {% if s.classes %}
+          <div class="ts-sensor__legend">
+            {% for c in s.classes %}
+              <span><span class="ts-sensor__swatch"
+                style="background-color: {{ c.color }}"></span>
+                {{- c.name }}</span>
+            {% endfor %}
+          </div>
+        {% elif s.ramp %}
+          <div class="ts-sensor__legend ts-sensor__legend--ramp">
+            <span>{{ s.ramp.from }}</span>
+            <span class="ts-sensor__ramp" aria-hidden="true"
+              style="background: linear-gradient(to right,
+                {{- s.ramp.colors | join(", ") }})"></span>
+            <span>{{ s.ramp.to }}</span>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

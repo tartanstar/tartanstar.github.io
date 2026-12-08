@@ -1,0 +1,42 @@
+{#- Landing page hero, from the page's `hero` front matter. Media paths are
+    relative to `docs/`; `video` needs both .webm and .mp4. -#}
+<section class="ts-hero
+  {%- if hero.video or hero.poster %} ts-hero--media{% endif %}"
+  data-md-color-scheme="slate">
+  {% if hero.video %}
+    <video class="ts-hero__media" autoplay muted loop playsinline
+      {% if hero.poster %}poster="{{ hero.poster | url }}"{% endif %}
+      aria-hidden="true">
+      <source src="{{ hero.video | url }}.webm" type="video/webm">
+      <source src="{{ hero.video | url }}.mp4" type="video/mp4">
+    </video>
+  {% endif %}
+  {% if hero.poster %}
+    <img class="ts-hero__media ts-poster"
+      src="{{ hero.poster | url }}" alt="" aria-hidden="true">
+  {% endif %}
+  <div class="ts-hero__inner md-grid md-typeset">
+    {#- Red asterisk over a photo; all white on the plain red gradient. -#}
+    {% set wordmark = "tartanstar-wordmark-dark.svg"
+      if hero.video or hero.poster
+      else "tartanstar-wordmark-mono-dark.svg" %}
+    <h1 class="ts-hero__title">
+      <img class="ts-hero__wordmark"
+        src="{{ ('images/logo/' ~ wordmark) | url }}"
+        alt="{{ hero.title | d(config.site_name) }}">
+    </h1>
+    {% if hero.tagline %}
+      <p class="ts-hero__tagline">{{ hero.tagline }}</p>
+    {% endif %}
+    {% if hero.buttons %}
+      <div class="ts-hero__buttons">
+        {% for button in hero.buttons %}
+          <a href="{{ button.link | url }}" class="md-button
+            {%- if button.primary %} md-button--primary{% endif %}">
+            {{- button.text -}}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
