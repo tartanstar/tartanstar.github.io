@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import tyro
 
-# `assets/`; the partial goes in `../overrides/partials/home/`.
+# `assets/`; the plot goes in `../templates/`.
 ASSETS = Path(__file__).resolve().parent.parent
 
 # Layout, in SVG user units (about CSS px at the usual displayed width).
@@ -90,8 +90,7 @@ def main(
     trace: str = "2026-10-20-15-09-44", t: float = 1792523490.0,
     window: float = 5.0, decimate: int = 2,
     data: Path = Path("/data1/projects/tartanstar/extracted"),
-    out: Path = ASSETS.parent / "overrides" / "partials" / "home"
-    / "imu-trace.svg",
+    out: Path = ASSETS.parent / "templates" / "imu-trace.svg",
 ) -> int:
     """Load, decimate and draw the trace.
 

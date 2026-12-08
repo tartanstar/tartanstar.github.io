@@ -11,7 +11,7 @@ nav = [
   { "SDK" = "https://radarml.github.io/tartanstar/sdk/" },
 ]
 
-watch = ["docs", "overrides"]
+watch = ["docs", "overrides", "data", "templates", "main.py"]
 
 extra_css = [
   "stylesheets/brand.css",
@@ -59,6 +59,14 @@ toggle.name = "Switch to system preference"
 # Search would only index this one page.
 [project.plugins.search]
 enabled = false
+
+# `{{ section("name") }}` in a page renders templates/name.html with
+# data/name.yaml; see main.py. Missing fields are empty, as in the theme's
+# templates, so the section templates can test optional ones.
+[project.plugins.macros]
+include_dir = "templates"
+on_undefined = "silent"
+on_error_fail = true
 
 [project.markdown_extensions]
 toc.permalink = true

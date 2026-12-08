@@ -1,0 +1,157 @@
+# Sensors section of the landing page, rendered by templates/sensors.html
+# (see there for the fields). The examples are from
+# assets/scripts/sensor_examples.py (the paper's hero scenes, in `scenes`
+# order), and the IMU plot from assets/scripts/imu_trace.py.
+# Ring and badge geometry is in a 1000 x 1000 frame over the photo:
+# `circles` ([x, y, r] each) or `rect` ([x, y, width, height]) outline
+# each sensor, and `badge` ([x, y]) is its number.
+photo: images/rig.webp
+alt: The Tartan* sensor head, held in both hands
+default: thermal
+scenes: [Construction site, Night path, Forest, Lobby]
+sensors:
+  - id: lidar
+    name: Lidar
+    color: teal-thread
+    text: white
+    circles: [[530, 771, 129]]
+    badge: [530, 616]
+    model: Ouster OSDome-128
+    link: https://ouster.com/products/hardware/osdome-lidar-sensor
+    specs:
+      - { k: Rate, v: 10 Hz }
+      - { k: Beams, v: 128 × 2048 shots/rotation }
+      - { k: Field of view, v: 180° dome }
+    docs: https://radarml.github.io/tartanstar/format/sensors/#lidar
+    examples: [images/sensors/lidar-1.webp, images/sensors/lidar-2.webp,
+      images/sensors/lidar-3.webp, images/sensors/lidar-4.webp]
+  - id: rgb
+    name: Stereo RGB
+    color: gold-thread
+    text: black
+    circles: [[334, 466, 34], [721, 464, 34]]
+    badge: [270, 466]
+    model: Stereolabs ZED X
+    link: https://www.stereolabs.com/store/products/zed-x-stereo-camera
+    specs:
+      - { k: Rate, v: 30 Hz }
+      - { k: Resolution, v: 1920 × 1200 }
+      - { k: Field of view, v: 110° horizontal }
+    docs: https://radarml.github.io/tartanstar/format/sensors/#stereo-rgb
+    examples: [images/sensors/rgb-1.webp, images/sensors/rgb-2.webp,
+      images/sensors/rgb-3.webp, images/sensors/rgb-4.webp]
+  - id: radar
+    name: mmWave Radar
+    color: sky-blue
+    text: white
+    rect: [328, 302, 402, 104]
+    badge: [529, 354]
+    model: TI AWR1843AOPEVM
+    link: https://www.ti.com/tool/AWR1843AOPEVM
+    specs:
+      - { k: Chirp rate, v: "1600 Hz, 3 TX × 4 RX" }
+      - { k: Range resolution, v: "4 cm, up to 20 m" }
+      - { k: Stored as, v: Raw time signals (16-bit I/Q) }
+    docs: https://radarml.github.io/tartanstar/format/sensors/#mmwave-radar
+    examples: [images/sensors/radar-1.webp, images/sensors/radar-2.webp,
+      images/sensors/radar-3.webp, images/sensors/radar-4.webp]
+  - id: thermal
+    name: Thermal Cameras
+    color: scots-rose
+    text: white
+    circles: [[336, 572, 40], [726, 569, 40]]
+    badge: [270, 572]
+    model: 2× FLIR Boson+ 640
+    link: https://oem.flir.com/products/boson
+    specs:
+      - { k: Rate, v: 30 Hz }
+      - { k: Resolution, v: 640 × 512 }
+      - { k: Field of view, v: 95° horizontal }
+    docs: https://radarml.github.io/tartanstar/format/sensors/#thermal-cameras
+    examples: [images/sensors/thermal-1.webp, images/sensors/thermal-2.webp,
+      images/sensors/thermal-3.webp, images/sensors/thermal-4.webp]
+  - id: event
+    name: Event Cameras
+    color: green-thread
+    text: white
+    circles: [[337, 696, 74], [725, 696, 74]]
+    badge: [270, 767]
+    model: 2× Prophesee EVK4-HD
+    link: https://www.prophesee.ai/event-camera-evk4/
+    specs:
+      - { k: Event rate, v: 24 Mev/s }
+      - { k: Resolution, v: 1280 × 720 }
+      - { k: Field of view, v: 76° horizontal }
+    docs: https://radarml.github.io/tartanstar/format/sensors/#event-cameras
+    examples: [images/sensors/event-1.webp, images/sensors/event-2.webp,
+      images/sensors/event-3.webp, images/sensors/event-4.webp]
+  - id: imu
+    name: IMU
+    color: blue-thread
+    text: white
+    # The IMU is inside the head, so it has no outline or badge.
+    model: MicroStrain 3DM-GQ7
+    link: https://files.microstrain.com/GQ7+User+Manual/Home.htm
+    specs:
+      - { k: Rate, v: 100 Hz }
+    docs: https://radarml.github.io/tartanstar/format/imu/#gq7-imu
+    plot: imu-trace.svg
+  # Pseudo-labels of the left RGB camera, marked by letter, at the same
+  # moments as the sensor examples. The examples are from
+  # assets/scripts/label_examples.py, which also lists the classes shown
+  # (`classes`, in the figures' colors).
+  - id: semantics
+    name: Segmentation
+    mark: A
+    color: iron-gray
+    text: white
+    label: true
+    model: VidEoMT (DINOv3 VIPSeg)
+    link: https://github.com/tue-mps/videomt
+    specs:
+      - { k: Resolution, v: 1152 × 720 }
+    docs: https://radarml.github.io/tartanstar/format/derived/#panoptic-segmentation
+    examples: [images/labels/semantics-1.webp, images/labels/semantics-2.webp,
+      images/labels/semantics-3.webp, images/labels/semantics-4.webp]
+    classes:
+      - { name: ground, color: "#98fb98" }
+      - { name: floor, color: "#804080" }
+      - { name: stairs, color: "#faaa1e" }
+      - { name: wall, color: "#464646" }
+      - { name: ceiling, color: "#40aaa0" }
+      - { name: pole, color: "#999999" }
+      - { name: vegetation, color: "#6b8e23" }
+      - { name: sky, color: "#4682b4" }
+      - { name: person, color: "#dc143c" }
+      - { name: object, color: "#be9999" }
+  - id: depth
+    name: Depth
+    mark: B
+    color: iron-gray
+    text: white
+    label: true
+    model: Fast-FoundationStereo
+    link: https://nvlabs.github.io/Fast-FoundationStereo/
+    specs:
+      - { k: Resolution, v: 960 × 600 }
+    docs: https://radarml.github.io/tartanstar/format/derived/#disparity-maps
+    examples: [images/labels/depth-1.webp, images/labels/depth-2.webp,
+      images/labels/depth-3.webp, images/labels/depth-4.webp]
+    # Magma, near (bright) to far, as in label_examples.py.
+    ramp:
+      from: Near
+      to: Far
+      colors: ["#fcfdbf", "#fe9f6d", "#de4968", "#8c2981", "#3b0f70",
+        "#000004"]
+  - id: pose
+    name: Human pose
+    mark: C
+    color: iron-gray
+    text: white
+    label: true
+    model: YOLO pose
+    specs:
+      - { k: Keypoints, v: 17 (COCO) }
+    docs: https://radarml.github.io/tartanstar/format/derived/#human-pose
+    examples: [images/labels/pose-1.webp, images/labels/pose-2.webp,
+      images/labels/pose-3.webp, images/labels/pose-4.webp]

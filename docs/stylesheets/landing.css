@@ -104,16 +104,10 @@ video + .ts-poster {
   border-color: var(--cmu-gold-thread);
 }
 
-.ts-section {
-  margin: 0 0 2rem;
-}
-
-.md-typeset .ts-section__title {
+/* Sections are headings in the page body (docs/index.md); the first sits
+   right under the hero. */
+.md-content__inner > h2:first-of-type {
   margin-top: 0;
-}
-
-.ts-section__lead {
-  color: var(--md-default-fg-color--light);
 }
 
 /* Code blocks marked `.ts-wrap` (e.g. a plain-text citation) wrap long
@@ -122,7 +116,7 @@ video + .ts-poster {
   white-space: pre-wrap;
 }
 
-/* Sensors section (partials/home/sensors.html): the rig photo, with each
+/* Sensors section (templates/sensors.html): the rig photo, with each
    sensor outlined and numbered, beside the selected sensor's details.
    Selection is by visually hidden radios; the partial's own <style> shows
    and highlights the checked one. Outlines, badges and chips get their
@@ -356,7 +350,7 @@ video + .ts-poster {
   font-weight: 500;
 }
 
-/* IMU trace (partials/home/imu-trace.svg, from assets/scripts/imu_trace.py).
+/* IMU trace (templates/imu-trace.svg, from assets/scripts/imu_trace.py).
    One color per axis, stepped per scheme to stay apart in color vision
    deficiencies and readable on both backgrounds. Sizes are in SVG units,
    about CSS px at the plot's usual width. */
