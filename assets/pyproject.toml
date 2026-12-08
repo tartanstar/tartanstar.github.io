@@ -1,0 +1,28 @@
+[project]
+name = "tartanstar-site-assets"
+version = "0.1.0"
+description = "Figure generation for the Tartan* site"
+requires-python = ">=3.12"
+dependencies = [
+    "tartanstar[event]",
+    "matplotlib >= 3.10.8",
+]
+
+# Not a Python package; uv only manages the environment for figure scripts.
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+tartanstar = { path = "tartanstar", editable = true }
+
+[tool.ruff]
+line-length = 80
+extend-exclude = ["tartanstar"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# jaxtyping shape strings read as forward annotations.
+ignore = ["F722", "F821"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tartanstar"]

@@ -1,0 +1,3 @@
+[submodule "tartanstar"]
+	path = assets/tartanstar
+	url = git@github.com:RadarML/tartanstar.git
