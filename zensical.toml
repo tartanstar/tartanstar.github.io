@@ -30,6 +30,7 @@ favicon = "favicon.ico"
 # replaces the site name (see stylesheets/header.css).
 logo = "images/logo/tartanstar-wordmark-mono-dark.svg"
 features = [
+  "content.code.copy",
   "navigation.instant",
   "navigation.tabs",
 ]
@@ -66,3 +67,6 @@ pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 attr_list = {}
 md_in_html = {}
 admonition = {}
+pymdownx.highlight = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true

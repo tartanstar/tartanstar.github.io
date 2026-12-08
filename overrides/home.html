@@ -1,91 +1,36 @@
-{#- Landing page. Hero and gallery content come from the page's front matter. -#}
+{#- Landing page: a hero, then a list of sections, from the page's front
+    matter. Each section has a `type`, rendered by
+    `partials/home/<type>.html` with the section as `section`; the
+    optional `id`, `title` and `lead` are common to every type. -#}
 {% extends "main.html" %}
-
-{#- Media paths are relative to `docs/`. -#}
-{% macro media(path) -%}
-  {{ path | url }}
-{%- endmacro %}
 
 {% block tabs %}
   {{ super() }}
   {% set hero = page.meta.hero %}
   {% if hero %}
-    <section class="ts-hero
-      {%- if hero.video or hero.poster %} ts-hero--media{% endif %}"
-      data-md-color-scheme="slate">
-      {% if hero.video %}
-        <video class="ts-hero__media" autoplay muted loop playsinline
-          {% if hero.poster %}poster="{{ media(hero.poster) }}"{% endif %}
-          aria-hidden="true">
-          <source src="{{ media(hero.video) }}.webm" type="video/webm">
-          <source src="{{ media(hero.video) }}.mp4" type="video/mp4">
-        </video>
-      {% endif %}
-      {% if hero.poster %}
-        <img class="ts-hero__media ts-poster"
-          src="{{ media(hero.poster) }}" alt="" aria-hidden="true">
-      {% endif %}
-      <div class="ts-hero__inner md-grid md-typeset">
-        {#- Red asterisk over a photo; all white on the plain red gradient. -#}
-        {% set wordmark = "tartanstar-wordmark-dark.svg"
-          if hero.video or hero.poster
-          else "tartanstar-wordmark-mono-dark.svg" %}
-        <h1 class="ts-hero__title">
-          <img class="ts-hero__wordmark"
-            src="{{ media('images/logo/' ~ wordmark) }}"
-            alt="{{ hero.title | d(config.site_name) }}">
-        </h1>
-        {% if hero.tagline %}
-          <p class="ts-hero__tagline">{{ hero.tagline }}</p>
-        {% endif %}
-        {% if hero.buttons %}
-          <div class="ts-hero__buttons">
-            {% for button in hero.buttons %}
-              <a href="{{ button.link | url }}" class="md-button
-                {%- if button.primary %} md-button--primary{% endif %}">
-                {{- button.text -}}
-              </a>
-            {% endfor %}
-          </div>
-        {% endif %}
-      </div>
-    </section>
+    {% include "partials/home/hero.html" %}
   {% endif %}
 {% endblock %}
 
 {% block content %}
-  {% if page.meta.gallery %}
-    <div class="ts-gallery">
-      {% for tile in page.meta.gallery %}
-        {% set has_media = tile.video or tile.image %}
-        {% set tag = "a" if tile.link else "div" %}
-        <{{ tag }} class="ts-tile{% if not has_media %} ts-tile--placeholder{% endif %}"
-          {% if tile.link %}href="{{ tile.link | url }}"{% endif %}>
-          {% if tile.video %}
-            <video class="ts-tile__media" autoplay muted loop playsinline
-              {% if tile.poster %}poster="{{ media(tile.poster) }}"{% endif %}>
-              <source src="{{ media(tile.video) }}.webm" type="video/webm">
-              <source src="{{ media(tile.video) }}.mp4" type="video/mp4">
-            </video>
-            {% if tile.poster %}
-              <img class="ts-tile__media ts-poster"
-                src="{{ media(tile.poster) }}" alt="{{ tile.label }}"
-                loading="lazy">
-            {% endif %}
-          {% elif tile.image %}
-            <img class="ts-tile__media" src="{{ media(tile.image) }}"
-              alt="{{ tile.label }}" loading="lazy">
-          {% elif tile.icon %}
-            <span class="ts-tile__icon">
-              {% include ".icons/" ~ tile.icon ~ ".svg" %}
-            </span>
-          {% endif %}
-          <span class="ts-tile__label">{{ tile.label }}</span>
-        </{{ tag }}>
-      {% endfor %}
-    </div>
+  {% set sections = page.meta.sections or [] %}
+  {% for section in sections %}
+    <section class="ts-section ts-section--{{ section.type }}"
+      {%- if section.id %} id="{{ section.id }}"{% endif %}>
+      {% if section.title %}
+        <h2 class="ts-section__title">{{ section.title }}</h2>
+      {% endif %}
+      {% if section.lead %}
+        <p class="ts-section__lead">{{ section.lead }}</p>
+      {% endif %}
+      {% include "partials/home/" ~ section.type ~ ".html" %}
+    </section>
+  {% endfor %}
+  {#- Without a `content` section, the Markdown body (if any) goes last. -#}
+  {% if page.content | trim
+    and not (sections | selectattr("type", "equalto", "content") | list) %}
+    <section class="ts-section ts-section--content">
+      {% include "partials/home/content.html" %}
+    </section>
   {% endif %}
-  <div class="ts-landing">
-    {{ page.content }}
-  </div>
 {% endblock %}
