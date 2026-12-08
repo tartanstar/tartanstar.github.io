@@ -1,0 +1,72 @@
+{#- At a glance section: Tartan*'s hours as a big circle, ringed by smaller
+    circles for other datasets (by area, against Tartan*'s), each labeled
+    with how many times larger Tartan* is; beside it, a few feature cards.
+    Narrower than the diagram, the circles stack as a list instead.
+
+    `section` is data/glance.yaml (see main.py), with `name` and `hours`
+    (Tartan*'s), `comparisons`, each with `ratio`, `modality`,
+    `name`, `hours`, `color`, `angle` (where its circle sits, in degrees: 0
+    is right, positive is down) and optionally `note`, and `features`, each
+    with `icon` (a theme icon), `title` and `text` (may contain HTML).
+
+    Geometry is in rem: `D` is the big circle's diameter. -#}
+{% set D = 15 %}
+{% set top = 2 %}
+{% set gap = 0.5 %}
+{% set ns = namespace(rows=[], height=top + D + 1) %}
+{% for c in section.comparisons %}
+  {% set d = D * math.sqrt(c.hours / section.hours) %}
+  {% set a = math.radians(c.angle) %}
+  {% set dist = D / 2 + gap + d / 2 %}
+  {% set cx = D / 2 + dist * math.cos(a) %}
+  {% set cy = top + D / 2 + dist * math.sin(a) %}
+  {% set ns.height = [ns.height, cy + d / 2, cy + 2] | max %}
+  {% set ns.rows = ns.rows + [{
+    "c": c, "d": d, "x": cx - d / 2, "y": cy - d / 2,
+    "lx": cx + d / 2 + 0.7, "ly": cy, "inside": d >= 2.5,
+  }] %}
+{% endfor %}
+<div class="ts-glance">
+  <div class="ts-glance__figure">
+    <div class="ts-glance__circles" role="group"
+      aria-label="{{ section.name }} compared with other datasets"
+      style="--h: {{ ns.height | round(2) }}rem">
+      <div class="ts-glance__total"
+        style="--d: {{ D }}rem; --y: {{ top }}rem">
+        <span class="ts-glance__name">{{ section.name }}</span>
+        <span class="ts-glance__hours">
+          {{- section.hours }}<small>h</small></span>
+      </div>
+      {% for r in ns.rows %}
+        <div class="ts-glance__row"
+          style="--d: {{ r.d | round(2) }}rem;
+            --x: {{ r.x | round(2) }}rem; --y: {{ r.y | round(2) }}rem;
+            --lx: {{ r.lx | round(2) }}rem; --ly: {{ r.ly | round(2) }}rem">
+          <span class="ts-glance__circle"
+            style="background-color: {{ r.c.color }}">
+            {%- if r.inside %}{{ r.c.hours }}h{% endif -%}
+          </span>
+          <span class="ts-glance__label">
+            <span class="ts-glance__ratio">{{ r.c.ratio }}</span>
+            <strong>{{ r.c.modality }}</strong>
+            <span class="ts-glance__vs">vs. {{ r.c.name }}
+              {%- if not r.inside %} ({{ r.c.hours }}h){% endif %}
+              {%- if r.c.note %} — {{ r.c.note }}{% endif -%}
+            </span>
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ts-glance__features">
+    {% for f in section.features %}
+      <div class="ts-glance__feature">
+        <span class="ts-glance__icon">{{ icon(f.icon) }}</span>
+        <div>
+          <strong>{{ f.title }}</strong>
+          <p>{{ f.text }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

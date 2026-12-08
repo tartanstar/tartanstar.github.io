@@ -116,6 +116,176 @@ video + .ts-poster {
   white-space: pre-wrap;
 }
 
+/* At a glance section (templates/glance.html): Tartan*'s hours as a big
+   circle ringed by other datasets', with feature cards beside it. Each
+   circle's diameter is `--d`; where the diagram fits, `--x` and `--y` place
+   it and `--lx` and `--ly` its label (the label's left and middle), and
+   `--h` is the diagram's height. Narrower, the circles stack as a list. */
+.ts-glance {
+  --ts-glance-accent: var(--cmu-carnegie-red);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 1.6rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+[data-md-color-scheme="slate"] .ts-glance {
+  --ts-glance-accent: var(--cmu-scots-rose);
+}
+
+/* The diagram needs 41rem: it takes that beside the cards, else the whole
+   row, over them. */
+.ts-glance__figure {
+  flex: 1 1 41rem;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.ts-glance__circles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ts-glance__total,
+.ts-glance__circle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--d);
+  height: var(--d);
+  color: var(--cmu-white);
+  border-radius: 50%;
+}
+
+.ts-glance__total {
+  flex-direction: column;
+  text-align: center;
+  background-color: var(--cmu-carnegie-red);
+}
+
+.ts-glance__name {
+  font-size: 0.65rem;
+  font-weight: 500;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ts-glance__hours {
+  font-size: 3.6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.md-typeset .ts-glance__hours small {
+  margin-left: 0.2rem;
+  font-size: 1.6rem;
+  opacity: 1;
+}
+
+.ts-glance__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.ts-glance__circle {
+  font-size: clamp(0.85rem, var(--d) * 0.18, 1.6rem);
+  font-weight: 300;
+}
+
+.ts-glance__label {
+  display: block;
+  flex: 1 1 10rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.ts-glance__ratio {
+  margin-right: 0.3rem;
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--ts-glance-accent);
+}
+
+.md-typeset .ts-glance__label strong {
+  font-weight: 500;
+}
+
+.ts-glance__vs {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+@container (min-width: 41rem) {
+  .ts-glance__circles {
+    position: relative;
+    display: block;
+    height: var(--h);
+  }
+
+  .ts-glance__total,
+  .ts-glance__circle {
+    position: absolute;
+    top: var(--y);
+    left: var(--x, 0);
+  }
+
+  .ts-glance__label {
+    position: absolute;
+    top: var(--ly);
+    left: var(--lx);
+    width: 16.5rem;
+    transform: translateY(-50%);
+  }
+}
+
+/* One column beside the diagram; under it, side by side. */
+.ts-glance__features {
+  display: grid;
+  flex: 1 1 15rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem;
+  min-width: 0;
+  padding-top: 2rem;
+}
+
+.ts-glance__feature {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.8rem;
+  background-color: var(--md-code-bg-color);
+  border-radius: 0.1rem;
+}
+
+.ts-glance__icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--ts-glance-accent);
+}
+
+.ts-glance__icon svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentcolor;
+}
+
+.md-typeset .ts-glance__feature p {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
 /* Sensors section (templates/sensors.html): the rig photo, with each
    sensor outlined and numbered, beside the selected sensor's details.
    Selection is by visually hidden radios; the partial's own <style> shows
