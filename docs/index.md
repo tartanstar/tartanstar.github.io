@@ -57,6 +57,6 @@ gallery:
 
 - :material-harddisk: **[Data Processing](https://radarml.github.io/tartanstar/raw/)**
 
-    How raw recordings are [extracted](https://radarml.github.io/tartanstar/extract/cli/) and [processed](https://radarml.github.io/tartanstar/processing/) into the dataset.
+    How raw recordings are [extracted](https://radarml.github.io/tartanstar/extract/) and [processed](https://radarml.github.io/tartanstar/processing/) into the dataset.
 
 </div>

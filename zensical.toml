@@ -8,8 +8,7 @@ repo_name = "RadarML/tartanstar"
 nav = [
   { "Home" = "index.md" },
   { "Dataset" = "https://radarml.github.io/tartanstar/dataset/" },
-  { "Tartan* SDK" = "https://radarml.github.io/tartanstar/sdk/" },
-  { "Data Processing" = "https://radarml.github.io/tartanstar/raw/" },
+  { "SDK" = "https://radarml.github.io/tartanstar/sdk/" },
 ]
 
 watch = ["docs", "overrides"]
