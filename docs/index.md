@@ -44,14 +44,12 @@ If you use Tartan* in your research, please cite our paper.
     ```bibtex
     @article{huang2026tartanstar,
       title   = {Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data},
-      author  = {Huang, Jui-Te and Maheshwari, Parv and Huang, Tianshu and
-                 Kim, Jihwan and Lee, Eungchang Mason and Shaikh, Ayaan and
-                 Shin, Gunhee and Bhandari, Kritan and Murugan, Mayuri and
-                 Chartier, Trevor and Hemkumar, Geethika and Chang, Bill and
-                 Cai, Jiting and Ebiyau, Brian and Fei, Xiang and Ahn, Sejun and
-                 Kwon, Hyeokjoon and Leone, Nicholas and Yuan, Junbin and
-                 Kaess, Michael and Khattak, Shehryar and Scherer, Sebastian and
-                 Wang, Wenshan and Rowe, Anthony},
+      author  = {Huang, Jui-Te and Maheshwari, Parv and Huang, Tianshu and Kim, Jihwan and
+                 Lee, Eungchang Mason and Shaikh, Ayaan and Shin, Gunhee and Bhandari, Kritan and
+                 Murugan, Mayuri and Chartier, Trevor and Hemkumar, Geethika and Chang, Bill and
+                 Cai, Jiting and Ebiyau, Brian and Fei, Xiang and Ahn, Sejun and Kwon, Hyeokjoon and
+                 Leone, Nicholas and Yuan, Junbin and Kaess, Michael and Khattak, Shehryar and Scherer,
+                 Sebastian and Wang, Wenshan and Rowe, Anthony},
       journal = {arXiv preprint arXiv:XXXX.XXXXX},
       year    = {2026}
     }
