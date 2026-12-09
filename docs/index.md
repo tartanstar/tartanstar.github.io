@@ -35,7 +35,7 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 {{ section("sensors") }}
 
-## Explore the trajectories { #trajectories }
+## Explore the scenes { #trajectories }
 
 Every recording comes with a baseline trajectory and point map from our lidar-visual-inertial SLAM system. Pick a recording to see its map, colored by height, and the path walked through it. The frames above the map were taken along the path: point at one to find it on the map, and click it to see that moment in every sensor.
 
