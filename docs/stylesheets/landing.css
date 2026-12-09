@@ -99,9 +99,9 @@ video + .ts-poster {
 
 .ts-hero .md-button:hover,
 .ts-hero .md-button:focus {
-  color: var(--cmu-black);
-  background-color: var(--cmu-gold-thread);
-  border-color: var(--cmu-gold-thread);
+  color: var(--cmu-white);
+  background-color: var(--cmu-green-thread);
+  border-color: var(--cmu-green-thread);
 }
 
 /* Sections are headings in the page body (docs/index.md); the first sits
