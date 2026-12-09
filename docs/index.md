@@ -35,9 +35,11 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 {{ section("sensors") }}
 
-## Citation
+## Obtaining the dataset { #download }
 
-If you use Tartan* in your research, please cite our paper.
+The Tartan* dataset is not yet publicly available; please contact the authors for access.
+
+## Citation
 
 === "BibTeX"
 
@@ -60,5 +62,3 @@ If you use Tartan* in your research, please cite our paper.
     ``` { .text .ts-wrap }
     J.-T. Huang, P. Maheshwari, T. Huang, J. Kim, E. M. Lee, A. Shaikh, G. Shin, K. Bhandari, M. Murugan, T. Chartier, G. Hemkumar, B. Chang, J. Cai, B. Ebiyau, X. Fei, S. Ahn, H. Kwon, N. Leone, J. Yuan, M. Kaess, S. Khattak, S. Scherer, W. Wang, and A. Rowe. Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data. arXiv preprint arXiv:XXXX.XXXXX, 2026.
     ```
-
-The dataset is released under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the SDK under the MIT license.
