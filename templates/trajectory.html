@@ -1,0 +1,71 @@
+{#- Trajectories section: a 3D view of a recording's point map and
+    trajectory, as wide as the page. Over it is a row of frames along the
+    path: pointing at one enlarges it and marks where it was taken, and
+    picking it shows that moment in every sensor, over the view. Under
+    those are buttons that pick the recording and sliders for the points'
+    size and opacity. All of it is driven by docs/javascripts/trajectory.js,
+    which loads a scene once the section scrolls into view.
+
+    `section` is data/trajectory.yaml (see main.py), with `scenes`, each
+    with `name`, `src` (its map and path, relative to `docs/`) and `length`
+    (the path's); `frames` (the number of frames along each path) and
+    `sensors` (`id` and `name` of each sensor shown of a frame; a scene's
+    images are beside its `src`, see assets/scripts/trajectory_frames.py);
+    and `docs` (the trajectories' data format documentation). -#}
+<div class="ts-map" data-ts-map>
+  <div class="ts-map__frames">
+    {% for i in range(section.frames) %}
+      <button class="ts-map__frame" type="button" aria-pressed="false">
+        <img alt="Frame {{ i + 1 }} along the path">
+      </button>
+    {% endfor %}
+  </div>
+  <div class="ts-map__view">
+    <canvas class="ts-map__points" role="img"
+      aria-label="3D view of the point map and trajectory"></canvas>
+    <canvas class="ts-map__path" aria-hidden="true"></canvas>
+    <span class="ts-map__status" role="status"></span>
+    <button class="ts-map__reset" type="button"
+      title="Reset view" aria-label="Reset view">
+      {{- icon("material/restore") -}}
+    </button>
+    <div class="ts-map__sensors" hidden>
+      {% for s in section.sensors %}
+        <figure>
+          <img data-sensor="{{ s.id }}" alt="{{ s.name }}">
+          <figcaption>{{ s.name }}</figcaption>
+        </figure>
+      {% endfor %}
+      <button class="ts-map__close" type="button"
+        title="Close" aria-label="Close">
+        {{- icon("material/close") -}}
+      </button>
+    </div>
+  </div>
+  <div class="ts-map__bar">
+    <div class="ts-map__scenes">
+      {% for s in section.scenes %}
+        <button class="ts-map__scene" type="button"
+          data-src="{{ s.src | url }}"
+          aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          {{- s.name }} <small>{{ s.length }}</small>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="ts-map__controls">
+      <label>Point size
+        <input class="ts-map__size" type="range" min="0.2" max="3"
+          step="0.05" value="0.5">
+      </label>
+      <label>Opacity
+        <input class="ts-map__alpha" type="range" min="0.05" max="1"
+          step="0.05" value="0.8">
+      </label>
+    </div>
+  </div>
+  <p class="ts-map__hint">
+    Point at a frame to find it on the map, and click it to see every
+    sensor. Drag to rotate, shift-drag to pan; click, then scroll to zoom.
+    <a href="{{ section.docs }}">Trajectory documentation →</a>
+  </p>
+</div>

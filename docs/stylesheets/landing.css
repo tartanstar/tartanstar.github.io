@@ -520,6 +520,258 @@ video + .ts-poster {
   font-weight: 500;
 }
 
+/* Trajectories section (templates/trajectory.html): a 3D view of a point
+   map and trajectory (docs/javascripts/trajectory.js), as wide as the page.
+   It is two stacked canvases, the points and the path over them, on the
+   odometry viewer's dark ground in both schemes. */
+.ts-map {
+  margin-bottom: 2rem;
+}
+
+/* Frames along the path, over the view. The one pointed at grows, upward
+   so that it does not cover the map (the first and last also inward). */
+.ts-map__frames {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.ts-map__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  background-color: #101720;
+  border-radius: 0.1rem;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 125ms;
+}
+
+.ts-map__frame:first-child {
+  transform-origin: bottom left;
+}
+
+.ts-map__frame:last-child {
+  transform-origin: bottom right;
+}
+
+.ts-map__frame:hover,
+.ts-map__frame:focus-visible {
+  z-index: 3;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.5);
+  transform: scale(2);
+}
+
+.ts-map__frame[aria-pressed="true"] {
+  outline: 0.1rem solid var(--cmu-gold-thread);
+}
+
+/* Outranks Material's `.md-typeset img { height: auto }`. */
+.md-typeset .ts-map__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Every sensor at the picked frame, over the view: a grid that fills it,
+   each image as large as its cell allows, named in a corner. */
+.ts-map__sensors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.4rem;
+  background-color: rgba(16, 23, 32, 0.85);
+}
+
+.ts-map__sensors[hidden] {
+  display: none;
+}
+
+.md-typeset .ts-map__sensors figure {
+  position: relative;
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+}
+
+.md-typeset .ts-map__sensors figure[hidden] {
+  display: none;
+}
+
+.md-typeset .ts-map__sensors img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.md-typeset .ts-map__sensors figcaption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.6rem;
+  font-style: normal;
+  color: var(--cmu-white);
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: 0.1rem;
+}
+
+.ts-map__view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 16rem;
+  overflow: hidden;
+  background-color: #101720;
+  border-radius: 0.1rem;
+}
+
+.ts-map__points,
+.ts-map__path {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vertical swipes still scroll the page on touch screens. */
+.ts-map__points {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.ts-map__points:active {
+  cursor: grabbing;
+}
+
+.ts-map__path {
+  pointer-events: none;
+}
+
+/* In a corner, as the map shows while it loads. */
+.ts-map__status {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.ts-map__status:empty {
+  display: none;
+}
+
+.ts-map__reset,
+.ts-map__close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  padding: 0.2rem;
+  color: var(--cmu-white);
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 0.1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 125ms;
+}
+
+.ts-map__reset:hover,
+.ts-map__reset:focus-visible,
+.ts-map__close:hover,
+.ts-map__close:focus-visible {
+  opacity: 1;
+}
+
+.ts-map__reset svg,
+.ts-map__close svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentcolor;
+}
+
+/* The scenes, and at the far end the sliders. */
+.ts-map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.ts-map__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.ts-map__controls label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ts-map__controls input {
+  width: 6rem;
+  accent-color: var(--cmu-iron-gray);
+}
+
+.ts-map__scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ts-map__scene {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: inherit;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.1rem;
+  cursor: pointer;
+  transition: border-color 125ms;
+}
+
+.ts-map__scene:hover {
+  border-color: var(--md-default-fg-color--light);
+}
+
+.ts-map__scene[aria-pressed="true"] {
+  color: var(--cmu-white);
+  background-color: var(--cmu-iron-gray);
+  border-color: var(--cmu-iron-gray);
+}
+
+.md-typeset .ts-map__scene small {
+  margin-left: 0.2rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.md-typeset .ts-map__hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.6rem;
+  color: var(--md-default-fg-color--light);
+}
+
 /* IMU trace (templates/imu-trace.svg, from assets/scripts/imu_trace.py).
    One color per axis, stepped per scheme to stay apart in color vision
    deficiencies and readable on both backgrounds. Sizes are in SVG units,

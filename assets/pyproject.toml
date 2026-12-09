@@ -13,11 +13,10 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-tartanstar = { path = "tartanstar", editable = true }
+tartanstar = { git = "ssh://git@github.com/RadarML/tartanstar.git" }
 
 [tool.ruff]
 line-length = 80
-extend-exclude = ["tartanstar"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
