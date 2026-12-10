@@ -110,6 +110,7 @@
     const status = root.querySelector(".ts-map__status");
     const buttons = [...root.querySelectorAll("[data-src]")];
     const thumbs = [...root.querySelectorAll(".ts-map__frame")];
+    const panel = root.querySelector(".ts-map__sensors");
     const sizing = root.querySelector(".ts-map__size");
     const fading = root.querySelector(".ts-map__alpha");
     const coloring = root.querySelector(".ts-map__color");
@@ -367,10 +368,29 @@
       return next;
     };
 
-    // Pick frame `i` (or null).
+    // Pick frame `i` (or null), and show its sensors.
+    let frames = null; // shown scene's { base, sensors }
     const pick = (i) => {
       picked = i;
       thumbs.forEach((t, j) => t.setAttribute("aria-pressed", j === i));
+      panel.hidden = i === null || !frames;
+      if (!panel.hidden) {
+        const shown = buttons.find(
+          (b) => b.getAttribute("aria-pressed") === "true");
+        panel.querySelector(".ts-map__scene-name").textContent =
+          shown.dataset.name;
+        panel.querySelector(".ts-map__frame-number").textContent =
+          `Frame ${i + 1} of ${thumbs.length}`;
+        for (const img of panel.querySelectorAll("[data-sensor]")) {
+          const has = frames.sensors[i].includes(img.dataset.sensor);
+          img.closest("figure").hidden = !has;
+          if (has)
+            img.src = `${frames.base}/${i}-${img.dataset.sensor}.webp`;
+        }
+        // Hide cards with no images.
+        for (const card of panel.querySelectorAll(".ts-map__card"))
+          card.hidden = !card.querySelector("figure:not([hidden])");
+      }
       request();
     };
     thumbs.forEach((thumb, i) => {
@@ -386,6 +406,11 @@
         });
       thumb.addEventListener("click", () => pick(picked === i ? null : i));
     });
+    // Close on the button, or outside the cards.
+    panel.addEventListener("click", (e) => {
+      if (e.target.closest(".ts-map__close")
+          || !e.target.closest(".ts-map__card")) pick(null);
+    });
 
     // Load a scene's frames.
     const index = async (src, id) => {
@@ -398,6 +423,7 @@
         if (!response.ok) throw new Error(response.status);
         const data = await response.json();
         if (id !== token) return;
+        frames = { base, sensors: data.frames.map((f) => f.sensors) };
         marks = data.frames.map((f) => f.position);
         request();
       } catch {
@@ -410,7 +436,7 @@
       for (const b of buttons) b.setAttribute("aria-pressed", b === button);
       const src = button.dataset.src;
       const id = ++token;
-      marks = null;
+      frames = marks = null;
       pick(null);
       index(src, id);
       abort?.abort();

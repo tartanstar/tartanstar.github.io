@@ -579,6 +579,243 @@ video + .ts-poster {
   object-fit: cover;
 }
 
+/* Sensor panel: a row's images share the height `--h` that fills it
+   (see the template); narrow, each card sizes itself. */
+.ts-map__sensors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0.8rem;
+  overflow-y: auto;
+  color: #e7eaf0;
+  background-color: #0b0e13;
+}
+
+.ts-map__sensors[hidden] {
+  display: none;
+}
+
+.ts-map__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  container-type: inline-size;
+}
+
+.ts-map__head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.md-typeset .ts-map__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.ts-map__scene-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ts-map__frame-number {
+  font-family: var(--md-code-font-family);
+  font-size: 0.6rem;
+  color: #8b94a3;
+}
+
+.ts-map__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: #e7eaf0;
+  background-color: #151a22;
+  border: 0.05rem solid #262d38;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: border-color 125ms;
+}
+
+.ts-map__close:hover,
+.ts-map__close:focus-visible {
+  border-color: #8b94a3;
+}
+
+.ts-map__close svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: currentcolor;
+}
+
+.ts-map__row {
+  --h: calc((100cqw - var(--o) - 1px) / var(--a));
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.ts-map__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background-color: #141921;
+  border: 0.05rem solid #222935;
+  border-radius: 0.6rem;
+}
+
+.ts-map__card[hidden] {
+  display: none;
+}
+
+@container (max-width: 40rem) {
+  .ts-map__card {
+    --h: min(8rem, calc((100cqw - var(--co) - 1px) / var(--ca)));
+  }
+
+  .ts-map__card--wide {
+    order: 1;
+  }
+}
+
+.ts-map__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  /* As wide as the images. */
+  width: 0;
+  min-width: 100%;
+}
+
+.md-typeset .ts-map__card-head h3 {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.1rem;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.ts-map__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--ts-card-on);
+  background-color: var(--ts-card-color);
+  border-radius: 50%;
+}
+
+.ts-map__legend {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  color: #8b94a3;
+}
+
+.ts-map__legend > span {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.ts-map__ramp {
+  width: 2.4rem;
+  height: 0.3rem;
+  border-radius: 0.15rem;
+}
+
+.ts-map__swatch {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 0.1rem;
+}
+
+.ts-map__images {
+  display: flex;
+  gap: 0.1rem;
+  overflow: hidden;
+  border-radius: 0.4rem;
+}
+
+.md-typeset .ts-map__images figure {
+  position: relative;
+  container-type: inline-size;
+  width: calc(var(--h) * var(--r));
+  max-width: none;
+  height: var(--h);
+  margin: 0;
+}
+
+.md-typeset .ts-map__images figure[hidden] {
+  display: none;
+}
+
+.md-typeset .ts-map__images img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.md-typeset .ts-map__images figcaption {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  max-width: calc(100% - 0.8rem);
+  margin: 0;
+  padding: 0.1rem 0.3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--md-code-font-family);
+  font-size: 0.55rem;
+  font-style: normal;
+  line-height: 1.3;
+  color: #e7eaf0;
+  background-color: rgba(11, 14, 19, 0.8);
+  border-radius: 0.2rem;
+}
+
+.md-typeset .ts-map__images .ts-map__tag--right {
+  right: 0.4rem;
+  left: auto;
+}
+
+/* Short tags on narrow images. */
+.ts-map__tag-short {
+  display: none;
+}
+
+@container (max-width: 6rem) {
+  .ts-map__tag-long {
+    display: none;
+  }
+
+  .ts-map__tag-short {
+    display: inline;
+  }
+}
+
 .ts-map__view {
   position: relative;
   /* Else min-height widens it via aspect-ratio. */
