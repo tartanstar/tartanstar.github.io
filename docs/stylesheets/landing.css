@@ -35,13 +35,14 @@ video + .ts-poster {
   --text: 34.8rem;
   --lead: 6rem;
   --fade: 24rem;
-  --start: max(var(--text), 50% - 30.5rem + var(--text)) - var(--lead);
+  /* A whole calc(), as the minifier drops one around a lone var(). */
+  --start: calc(max(var(--text), 50% - 30.5rem + var(--text)) - var(--lead));
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    var(--shade) calc(var(--start)),
+    var(--shade) var(--start),
     var(--floor) calc(var(--start) + var(--fade))
   );
 }
