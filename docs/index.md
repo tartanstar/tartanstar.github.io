@@ -13,16 +13,12 @@ hero:
   # video: videos/hero
   poster: images/hero-mosaic.webp
   buttons:
-    # TODO: placeholder; replace with the paper's URL.
     - text: Read the paper
-      link: https://arxiv.org/abs/XXXX.XXXXX
+      link: https://arxiv.org/abs/2612.14077
       primary: true
     - text: Read the documentation
       link: https://radarml.github.io/tartanstar/dataset
       primary: false
-
-# TODO: in the citation in the body, fill in the arXiv ID (as in the paper
-# button above), and confirm the title and year.
 ---
 
 ## At a glance { #glance }
@@ -56,7 +52,7 @@ The Tartan* dataset is not yet publicly available; please contact the authors fo
                  Cai, Jiting and Ebiyau, Brian and Fei, Xiang and Ahn, Sejun and Kwon, Hyeokjoon and
                  Leone, Nicholas and Yuan, Junbin and Kaess, Michael and Khattak, Shehryar and Scherer,
                  Sebastian and Wang, Wenshan and Rowe, Anthony},
-      journal = {arXiv preprint arXiv:XXXX.XXXXX},
+      journal = {arXiv preprint arXiv:2612.14077},
       year    = {2026}
     }
     ```
@@ -64,5 +60,5 @@ The Tartan* dataset is not yet publicly available; please contact the authors fo
 === "Plain text"
 
     ``` { .text .ts-wrap }
-    J.-T. Huang, P. Maheshwari, T. Huang, J. Kim, E. M. Lee, A. Shaikh, G. Shin, K. Bhandari, M. Murugan, T. Chartier, G. Hemkumar, B. Chang, J. Cai, B. Ebiyau, X. Fei, S. Ahn, H. Kwon, N. Leone, J. Yuan, M. Kaess, S. Khattak, S. Scherer, W. Wang, and A. Rowe. Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data. arXiv preprint arXiv:XXXX.XXXXX, 2026.
+    J.-T. Huang, P. Maheshwari, T. Huang, J. Kim, E. M. Lee, A. Shaikh, G. Shin, K. Bhandari, M. Murugan, T. Chartier, G. Hemkumar, B. Chang, J. Cai, B. Ebiyau, X. Fei, S. Ahn, H. Kwon, N. Leone, J. Yuan, M. Kaess, S. Khattak, S. Scherer, W. Wang, and A. Rowe. Tartan*: Scaling Multimodal Perception with 100h of Radar, Thermal, and Event Data. arXiv preprint arXiv:2612.14077, 2026.
     ```
