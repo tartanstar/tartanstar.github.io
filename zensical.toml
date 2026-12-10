@@ -72,6 +72,18 @@ include_dir = "templates"
 on_undefined = "silent"
 on_error_fail = true
 
+# Serves `.min` copies of these files; others are not minified.
+[project.plugins.minify]
+minify_js = true
+minify_css = true
+js_files = ["javascripts/trajectory.js"]
+css_files = [
+  "stylesheets/brand.css",
+  "stylesheets/header.css",
+  "stylesheets/footer.css",
+  "stylesheets/landing.css",
+]
+
 [project.markdown_extensions]
 toc.permalink = true
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
