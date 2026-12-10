@@ -1,8 +1,11 @@
 # Trajectories section of the landing page, rendered by
 # templates/trajectory.html (see there for the fields): a 3D view of the
-# baseline trajectory and point map of a few recordings. The scenes are from
+# baseline trajectory and point map of a few recordings, with frames of
+# every sensor along each. The scenes are from
 # assets/scripts/trajectory_examples.py, which also prints each one's
-# `length` and the `size` of its file, and their stills, shown until a visitor
+# `length` and the `size` of its file, their frames from
+# assets/scripts/trajectory_frames.py (`frames` is its `count`), and their
+# stills, shown until a visitor
 # loads the 3D view, from assets/scripts/trajectory_previews.py.
 scenes:
   # In the order shown (and the scripts' `SCENES`), the first by default.
@@ -22,3 +25,4 @@ scenes:
     src: trajectories/4.bin
     length: 1.3 km
     size: 9.6 MB
+frames: 10
