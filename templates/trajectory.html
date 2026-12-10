@@ -1,0 +1,86 @@
+{#- Trajectories section: a 3D view of a recording's point map and
+    trajectory, as wide as the page. Until the visitor loads a scene, the view is a still of it with a button to load
+    it (scenes are ~10 MB). Under
+    those are buttons that pick the recording, sliders for the points'
+    size and opacity, and two switches: the points' coloring (by height or
+    surface normal), and whether to cut away the surfaces facing away from
+    the camera. All of it is driven by docs/javascripts/trajectory.js,
+    which loads a scene once the section scrolls into view.
+
+    The points are drawn as in the odometry viewer: depth-tested squares a
+    voxel wide, so surfaces close up as the camera nears, blended in any
+    order when not opaque. Cutting away back faces (by their normals) opens
+    a building up like a dollhouse; points without a normal are gray and
+    never cut. Scenes are shuffled, so a map is whole from the start and
+    fills in as it streams. The camera orbits a target: drag rotates, shift-
+    or right-drag pans, and the wheel zooms once the view has been clicked;
+    on touch screens, two fingers zoom and pan. It turns slowly until first
+    touched, and again once reset. Pressed buttons use `--ts-map-accent`;
+    the load button is Carnegie Red in both schemes, for its white text.
+
+    `section` is data/trajectory.yaml (see main.py), with `scenes`, each
+    with `name`, `src` (its map and path, relative to `docs/`; its still is
+    `preview.webp` in the directory of its name), `size` (of `src`) and
+    `length` (the path's). -#}
+<div class="ts-map" data-ts-map>
+  <div class="ts-map__view">
+    <canvas class="ts-map__points" role="img"
+      aria-label="3D view of the point map and trajectory"></canvas>
+    <canvas class="ts-map__path" aria-hidden="true"></canvas>
+    {%- set first = section.scenes[0] %}
+    <img class="ts-map__poster" loading="lazy"
+      src="{{ first.src | replace('.bin', '/preview.webp') | url }}"
+      alt="The point map and path of the recording">
+    <button class="ts-map__load" type="button">
+      {{- icon("material/cube-outline") }} Load 3D view
+      <small>{{ first.size }}</small>
+    </button>
+    <span class="ts-map__status" role="status"></span>
+    <button class="ts-map__reset" type="button" hidden
+      title="Reset view" aria-label="Reset view">
+      {{- icon("material/restore") -}}
+    </button>
+  </div>
+  <div class="ts-map__bar">
+    <div class="ts-map__scenes">
+      {% for s in section.scenes %}
+        <button class="ts-map__scene" type="button"
+          data-src="{{ s.src | url }}"
+          data-still="{{ s.src | replace('.bin', '/preview.webp') | url }}"
+          data-size="{{ s.size }}"
+          aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          {{- s.name }} <small>{{ s.length }}</small>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="ts-map__controls">
+      <div class="ts-map__group">
+        <label>Point size
+          <input class="ts-map__size" type="range" min="0.2" max="3"
+            step="0.05" value="0.5">
+        </label>
+        <label>Opacity
+          <input class="ts-map__alpha" type="range" min="0.05" max="1"
+            step="0.05" value="0.8">
+        </label>
+      </div>
+      <div class="ts-map__group">
+        <div class="ts-map__switch ts-map__color" role="group"
+          aria-label="Color points by">
+          <button type="button" data-value="height"
+            aria-pressed="true">Height</button>
+          <button type="button" data-value="normal"
+            aria-pressed="false">Normals</button>
+        </div>
+        <div class="ts-map__switch ts-map__cull" role="group"
+          aria-label="Surfaces shown"
+          title="Front: hide surfaces facing away from the camera">
+          <button type="button" data-value="all"
+            aria-pressed="true">All</button>
+          <button type="button" data-value="front"
+            aria-pressed="false">Front</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -520,6 +520,237 @@ video + .ts-poster {
   font-weight: 500;
 }
 
+/* Trajectories section (templates/trajectory.html). */
+.ts-map {
+  --ts-map-accent: var(--cmu-carnegie-red);
+
+  margin-bottom: 2rem;
+}
+
+[data-md-color-scheme="slate"] .ts-map {
+  --ts-map-accent: var(--cmu-scots-rose);
+}
+
+.ts-map__view {
+  position: relative;
+  /* Else min-height widens it via aspect-ratio. */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 16rem;
+  overflow: hidden;
+  background-color: #101720;
+  border-radius: 0.1rem;
+}
+
+.ts-map__points,
+.ts-map__path {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Vertical swipes scroll the page. */
+.ts-map__points {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.ts-map__points:active {
+  cursor: grabbing;
+}
+
+.ts-map__path {
+  pointer-events: none;
+}
+
+/* The still and load button, until a scene is loaded. */
+.md-typeset .ts-map__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.md-typeset .ts-map__poster[hidden],
+.ts-map__load[hidden],
+.ts-map__reset[hidden] {
+  display: none;
+}
+
+.ts-map__load {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cmu-white);
+  white-space: nowrap;
+  background-color: var(--cmu-carnegie-red);
+  border-radius: 0.1rem;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: background-color 125ms;
+}
+
+.ts-map__load:hover,
+.ts-map__load:focus-visible {
+  background-color: var(--cmu-skibo-red);
+}
+
+.ts-map__load svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}
+
+.ts-map__load small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.ts-map__status {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.ts-map__status:empty {
+  display: none;
+}
+
+.ts-map__reset {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  padding: 0.2rem;
+  color: var(--cmu-white);
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 0.1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 125ms;
+}
+
+.ts-map__reset:hover,
+.ts-map__reset:focus-visible {
+  opacity: 1;
+}
+
+.ts-map__reset svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentcolor;
+}
+
+/* Scenes and controls; lines break between groups first. */
+.ts-map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.ts-map__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.ts-map__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  align-items: center;
+}
+
+.ts-map__controls label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ts-map__controls input {
+  accent-color: var(--cmu-iron-gray);
+}
+
+.ts-map__controls input[type="range"] {
+  width: 6rem;
+}
+
+/* Two-way switch. */
+.ts-map__switch {
+  display: flex;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.1rem;
+}
+
+.ts-map__switch button {
+  padding: 0.1rem 0.45rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 125ms, background-color 125ms;
+}
+
+.ts-map__switch button:hover {
+  color: var(--md-default-fg-color);
+}
+
+.ts-map__switch button[aria-pressed="true"] {
+  color: var(--cmu-white);
+  background-color: var(--ts-map-accent);
+}
+
+.ts-map__scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ts-map__scene {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: inherit;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.1rem;
+  cursor: pointer;
+  transition: border-color 125ms;
+}
+
+.ts-map__scene:hover {
+  border-color: var(--md-default-fg-color--light);
+}
+
+.ts-map__scene[aria-pressed="true"] {
+  color: var(--cmu-white);
+  background-color: var(--ts-map-accent);
+  border-color: var(--ts-map-accent);
+}
+
+.md-typeset .ts-map__scene small {
+  margin-left: 0.2rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
 /* IMU trace (templates/imu-trace.svg, from assets/scripts/imu_trace.py).
    One color per axis, stepped per scheme to stay apart in color vision
    deficiencies and readable on both backgrounds. Sizes are in SVG units,

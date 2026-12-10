@@ -35,6 +35,10 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 {{ section("sensors") }}
 
+## Explore the scenes { #trajectories }
+
+{{ section("trajectory") }}
+
 ## Obtaining the dataset { #download }
 
 The Tartan* dataset is not yet publicly available; please contact the authors for access.
