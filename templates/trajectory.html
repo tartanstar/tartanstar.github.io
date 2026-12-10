@@ -1,5 +1,8 @@
 {#- Trajectories section: a 3D view of a recording's point map and
-    trajectory, as wide as the page. Until the visitor loads a scene, the view is a still of it with a button to load
+    trajectory, as wide as the page. Over it is a row of frames along the
+    path: pointing at one enlarges it and ties it to where it was taken
+    on the map, and picking it keeps it marked. Until the
+    visitor loads a scene, the view is a still of it with a button to load
     it (scenes are ~10 MB). Under
     those are buttons that pick the recording, sliders for the points'
     size and opacity, and two switches: the points' coloring (by height or
@@ -21,8 +24,17 @@
     `section` is data/trajectory.yaml (see main.py), with `scenes`, each
     with `name`, `src` (its map and path, relative to `docs/`; its still is
     `preview.webp` in the directory of its name), `size` (of `src`) and
-    `length` (the path's). -#}
+    `length` (the path's); and `frames` (the number of frames along each
+    path; a scene's images are beside its `src`, see
+    assets/scripts/trajectory_frames.py). -#}
 <div class="ts-map" data-ts-map>
+  <div class="ts-map__frames">
+    {% for i in range(section.frames) %}
+      <button class="ts-map__frame" type="button" aria-pressed="false">
+        <img alt="Frame {{ i + 1 }} along the path">
+      </button>
+    {% endfor %}
+  </div>
   <div class="ts-map__view">
     <canvas class="ts-map__points" role="img"
       aria-label="3D view of the point map and trajectory"></canvas>

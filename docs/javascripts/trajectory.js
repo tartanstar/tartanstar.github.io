@@ -9,6 +9,7 @@
     "7a0403"];
   const GROUND = "101720"; // as `.ts-map__view`
   const PATH_COLOR = "#ffffff";
+  const MARK_COLOR = "#fdb515";
   const SPIN = 0.1; // rad/s
   const HEADER = 36; // bytes
   const STRIDE = 8; // bytes of a point: uint16[3], and its normal, int8[2]
@@ -108,6 +109,7 @@
     const overlay = root.querySelector(".ts-map__path");
     const status = root.querySelector(".ts-map__status");
     const buttons = [...root.querySelectorAll("[data-src]")];
+    const thumbs = [...root.querySelectorAll(".ts-map__frame")];
     const sizing = root.querySelector(".ts-map__size");
     const fading = root.querySelector(".ts-map__alpha");
     const coloring = root.querySelector(".ts-map__color");
@@ -169,6 +171,9 @@
     const scenes = new Map(); // src -> fully loaded scene
     let scene = null; // shown
     let camera = null; // target, azimuth, elevation, distance
+    let marks = null; // frame positions
+    let pointed = null; // hovered frame
+    let picked = null; // clicked frame
     let token = 0; // latest scene request
     let abort = null;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -285,6 +290,29 @@
         ctx.lineWidth = 2 * ratio;
         ctx.stroke();
       }
+
+      // Frame marks; the hovered one is tied to its thumbnail.
+      (marks || []).forEach((mark, i) => {
+        const p = place(world, ...mark);
+        if (!p) return;
+        const on = i === pointed || i === picked;
+        if (i === pointed) {
+          const thumb = thumbs[i];
+          ctx.beginPath();
+          ctx.moveTo((thumb.offsetLeft + thumb.offsetWidth / 2) * ratio, 0);
+          ctx.lineTo(p[0], p[1]);
+          ctx.strokeStyle = MARK_COLOR;
+          ctx.lineWidth = 1.5 * ratio;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], (on ? 6 : 3.5) * ratio, 0, 2 * Math.PI);
+        ctx.fillStyle = MARK_COLOR;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+        ctx.lineWidth = 1.5 * ratio;
+        ctx.stroke();
+      });
     };
     const request = () => {
       queued ||= requestAnimationFrame(draw);
@@ -339,11 +367,52 @@
       return next;
     };
 
+    // Pick frame `i` (or null).
+    const pick = (i) => {
+      picked = i;
+      thumbs.forEach((t, j) => t.setAttribute("aria-pressed", j === i));
+      request();
+    };
+    thumbs.forEach((thumb, i) => {
+      for (const type of ["pointerenter", "focus"])
+        thumb.addEventListener(type, () => {
+          pointed = i;
+          request();
+        });
+      for (const type of ["pointerleave", "blur"])
+        thumb.addEventListener(type, () => {
+          if (pointed === i) pointed = null;
+          request();
+        });
+      thumb.addEventListener("click", () => pick(picked === i ? null : i));
+    });
+
+    // Load a scene's frames.
+    const index = async (src, id) => {
+      const base = src.replace(/\.bin$/, "");
+      thumbs.forEach((thumb, i) => {
+        thumb.firstElementChild.src = `${base}/${i}-thumb.webp`;
+      });
+      try {
+        const response = await fetch(`${base}/frames.json`);
+        if (!response.ok) throw new Error(response.status);
+        const data = await response.json();
+        if (id !== token) return;
+        marks = data.frames.map((f) => f.position);
+        request();
+      } catch {
+        // The map works without them.
+      }
+    };
+
     // Show a scene: cached, loaded if `wanted`, else its still.
     const show = async (button, wanted = false) => {
       for (const b of buttons) b.setAttribute("aria-pressed", b === button);
       const src = button.dataset.src;
       const id = ++token;
+      marks = null;
+      pick(null);
+      index(src, id);
       abort?.abort();
       abort = null;
       poster.src = button.dataset.still;
