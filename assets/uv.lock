@@ -1029,7 +1029,7 @@ wheels = [
 [[package]]
 name = "tartanstar"
 version = "0.1.0"
-source = { editable = "tartanstar" }
+source = { git = "ssh://git@github.com/RadarML/tartanstar.git#e3b391ef26f72e6c21ded9f94589bb0c89d5dca6" }
 dependencies = [
     { name = "abstract-dataloader" },
     { name = "av" },
@@ -1055,42 +1055,6 @@ event = [
     { name = "hdf5plugin" },
 ]
 
-[package.metadata]
-requires-dist = [
-    { name = "abstract-dataloader", specifier = ">=0.4.7" },
-    { name = "av", specifier = ">=14.0.0" },
-    { name = "beartype", specifier = ">=0.20" },
-    { name = "coverage", marker = "extra == 'dev'" },
-    { name = "h5py", marker = "extra == 'event'", specifier = ">=3.16.0" },
-    { name = "hdf5plugin", marker = "extra == 'event'", specifier = ">=6.0.0" },
-    { name = "hydra-core", marker = "extra == 'rerun'", specifier = ">=1.3.0" },
-    { name = "imagecodecs", specifier = ">=2024.1.1" },
-    { name = "iqz", specifier = ">=0.1.0" },
-    { name = "jaxtyping", specifier = ">=0.2.0" },
-    { name = "matplotlib", marker = "extra == 'rerun'", specifier = ">=3.10.8" },
-    { name = "mkdocstrings-python", marker = "extra == 'docs'", specifier = ">=2.0.10" },
-    { name = "mkdocstrings-python-xref", marker = "extra == 'docs'", specifier = ">=2.1.1" },
-    { name = "numpy", specifier = ">=1.24.4" },
-    { name = "opencv-python-headless", specifier = ">=4.8.1" },
-    { name = "optree", specifier = ">=0.16" },
-    { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.0" },
-    { name = "pyright", marker = "extra == 'dev'", specifier = ">=1.0.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
-    { name = "pytest-cov", marker = "extra == 'dev'" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "rerun-sdk", marker = "extra == 'rerun'", specifier = ">=0.30.0" },
-    { name = "rich", specifier = ">=13.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11.0" },
-    { name = "ruff", marker = "extra == 'docs'", specifier = ">=0.11.0" },
-    { name = "scipy", specifier = ">=1.14.0" },
-    { name = "tyro", specifier = ">=0.9.0" },
-    { name = "wadler-lindig", specifier = ">=0.1.0" },
-    { name = "xwr", specifier = ">=0.6.1" },
-    { name = "xxhash", specifier = ">=3.0.0" },
-    { name = "zensical", marker = "extra == 'docs'", specifier = ">=0.0.74" },
-]
-provides-extras = ["event", "rerun", "dev", "docs"]
-
 [[package]]
 name = "tartanstar-site-assets"
 version = "0.1.0"
@@ -1103,7 +1067,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.10.8" },
-    { name = "tartanstar", extras = ["event"], editable = "tartanstar" },
+    { name = "tartanstar", extras = ["event"], git = "ssh://git@github.com/RadarML/tartanstar.git" },
 ]
 
 [[package]]
