@@ -1,7 +1,7 @@
 {#- Trajectories section: a 3D view of a recording's point map and
     trajectory, as wide as the page. Over it is a row of frames along the
-    path: pointing at one enlarges it and ties it to where it was taken
-    on the map, and picking it keeps it marked. Until the
+    path: pointing at one enlarges it and marks where it was taken, and
+    picking it shows that moment in every sensor, over the view. Until the
     visitor loads a scene, the view is a still of it with a button to load
     it (scenes are ~10 MB). Under
     those are buttons that pick the recording, sliders for the points'
@@ -24,9 +24,9 @@
     `section` is data/trajectory.yaml (see main.py), with `scenes`, each
     with `name`, `src` (its map and path, relative to `docs/`; its still is
     `preview.webp` in the directory of its name), `size` (of `src`) and
-    `length` (the path's); and `frames` (the number of frames along each
-    path; a scene's images are beside its `src`, see
-    assets/scripts/trajectory_frames.py). -#}
+    `length` (the path's); `frames` (the number of frames along each path);
+    and `rows` (the cards of sensors shown of a frame, see there; a scene's
+    images are beside its `src`, see assets/scripts/trajectory_frames.py). -#}
 <div class="ts-map" data-ts-map>
   <div class="ts-map__frames">
     {% for i in range(section.frames) %}
@@ -52,6 +52,86 @@
       title="Reset view" aria-label="Reset view">
       {{- icon("material/restore") -}}
     </button>
+    {#- Every sensor at the picked frame, over the view: a card per
+        modality, in rows. Images keep their aspect, and those of a row
+        share a height (see .ts-map__row), for which the row carries the sum
+        of its images' aspects (`--a`) and the width of all else in it
+        (`--o`, rem: as .ts-map__card's padding and border, `CARD`, and the
+        gaps between images, `GAP`, and between cards, `ROW_GAP`); a card
+        carries its own, for narrow views (`--ca`, `--co`), where wide cards
+        (`--wide`) follow the others. #}
+    {%- set CARD, GAP, ROW_GAP = 1.1, 0.1, 0.6 %}
+    <div class="ts-map__sensors" hidden>
+      <div class="ts-map__sheet">
+        <div class="ts-map__head">
+          <p class="ts-map__title">
+            <strong class="ts-map__scene-name"></strong>
+            <span class="ts-map__frame-number"></span>
+          </p>
+          <button class="ts-map__close" type="button"
+            title="Close" aria-label="Close">
+            {{- icon("material/close") -}}
+          </button>
+        </div>
+        {% for row in section.rows %}
+          {%- set n = namespace(a=0, o=ROW_GAP * (row | length - 1)) %}
+          {%- for g in row %}
+            {%- set n.o = n.o + CARD + GAP * (g.images | length - 1) %}
+            {%- for im in g.images %}{% set n.a = n.a + im.aspect %}{% endfor %}
+          {%- endfor %}
+          <div class="ts-map__row"
+            style="--a: {{ n.a | round(4) }}; --o: {{ n.o | round(4) }}rem">
+            {% for g in row %}
+              {%- set c = namespace(a=0) %}
+              {%- for im in g.images %}{% set c.a = c.a + im.aspect %}{% endfor %}
+              <section class="ts-map__card
+                {%- if c.a >= 2 %} ts-map__card--wide{% endif %}"
+                style="--ts-card-color: var(--cmu-{{ g.color }});
+                  --ts-card-on: var(--cmu-{{ g.text }});
+                  --ca: {{ c.a | round(4) }};
+                  --co: {{ (CARD + GAP * (g.images | length - 1)) | round(4) }}rem">
+                <div class="ts-map__card-head">
+                  <h3><span class="ts-map__badge">{{ g.number }}</span>
+                    {{- g.name }}</h3>
+                  {% if g.ramp %}
+                    <span class="ts-map__legend">{{ g.ramp.from }}
+                      <span class="ts-map__ramp" aria-hidden="true"
+                        style="background: linear-gradient(to right,
+                          {{- g.ramp.colors | join(", ") }})"></span>
+                      {{- g.ramp.to }}</span>
+                  {% elif g.classes %}
+                    <span class="ts-map__legend">
+                      {% for k in g.classes %}
+                        <span><span class="ts-map__swatch"
+                          style="background-color: {{ k.color }}"></span>
+                          {{- k.name }}</span>
+                      {% endfor %}
+                    </span>
+                  {% endif %}
+                </div>
+                <div class="ts-map__images">
+                  {% for im in g.images %}
+                    <figure style="--r: {{ im.aspect }}">
+                      <img data-sensor="{{ im.id }}" alt="{{ im.alt }}">
+                      {% if im.tag %}
+                        <figcaption
+                          {%- if im.right %} class="ts-map__tag--right"
+                          {%- endif %}>
+                          {%- if im.short -%}
+                            <span class="ts-map__tag-long">{{ im.tag }}</span>
+                            <span class="ts-map__tag-short">{{ im.short }}</span>
+                          {%- else %}{{ im.tag }}{% endif -%}
+                        </figcaption>
+                      {% endif %}
+                    </figure>
+                  {% endfor %}
+                </div>
+              </section>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
   <div class="ts-map__bar">
     <div class="ts-map__scenes">
@@ -59,7 +139,7 @@
         <button class="ts-map__scene" type="button"
           data-src="{{ s.src | url }}"
           data-still="{{ s.src | replace('.bin', '/preview.webp') | url }}"
-          data-size="{{ s.size }}"
+          data-size="{{ s.size }}" data-name="{{ s.name }}"
           aria-pressed="{{ 'true' if loop.first else 'false' }}">
           {{- s.name }} <small>{{ s.length }}</small>
         </button>
