@@ -37,7 +37,7 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 ## Obtaining the dataset { #download }
 
-The Tartan* dataset is not yet publicly available; please contact the authors for access.
+The Tartan* dataset is not yet publicly available.
 
 ## Citation
 
