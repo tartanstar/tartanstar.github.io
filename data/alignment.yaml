@@ -1,0 +1,15 @@
+# Alignment section (templates/alignment.html): 20 s of recording
+# 2026-10-24-12-17-07 (15:00 to 15:20). `src` holds the media from
+# assets/scripts/alignment_media.py; `size` is the video's.
+src: alignment
+size: 12 MB
+# Left to right along the sensor slider. `id` is a layer of
+# alignment_media.py; `color` a `--cmu-*` brand color.
+sensors:
+  - { id: lidar_depth, name: Lidar range, color: teal-thread }
+  - { id: lidar_int, name: Lidar intensity, color: iron-gray }
+  - { id: rgb, name: RGB, color: gold-thread }
+  - { id: thermal, name: Thermal, color: scots-rose }
+  - { id: events, name: Event, color: green-thread }
+# Where the sensor slider starts, 0 to the number of sensors - 1.
+start: 2.5

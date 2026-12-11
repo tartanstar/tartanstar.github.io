@@ -1,0 +1,1 @@
+{"frames": 200, "fps": 10, "poster": 100, "tile": [480, 300], "pitch": 320, "cols": 3, "layers": ["lidar_depth", "lidar_int", "rgb", "thermal", "events", "seg"]}
