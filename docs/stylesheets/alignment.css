@@ -1,0 +1,251 @@
+/* Alignment section (templates/alignment.html). Everything is under
+   .ts-align; controls follow the trajectories section's (.ts-map__bar,
+   .ts-map__switch, .ts-map__load in landing.css). */
+.ts-align {
+  --ts-align-accent: var(--cmu-carnegie-red);
+
+  margin-bottom: 2rem;
+}
+
+[data-md-color-scheme="slate"] .ts-align {
+  --ts-align-accent: var(--cmu-scots-rose);
+}
+
+.ts-align__view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 600;
+  overflow: hidden;
+  background-color: #101720;
+  border-radius: 0.1rem;
+  touch-action: pan-y;
+}
+
+.ts-align__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ts-align__loupe {
+  position: absolute;
+  width: 10rem;
+  height: 10rem;
+  border: 0.1rem solid var(--cmu-white);
+  border-radius: 50%;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.ts-align__loupe[hidden],
+.ts-align__load[hidden],
+.ts-align__icon-play[hidden],
+.ts-align__icon-pause[hidden] {
+  display: none;
+}
+
+/* As .ts-map__load. */
+.ts-align__load {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cmu-white);
+  white-space: nowrap;
+  background-color: var(--cmu-carnegie-red);
+  border-radius: 0.1rem;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: background-color 125ms;
+}
+
+.ts-align__load:hover,
+.ts-align__load:focus-visible {
+  background-color: var(--cmu-skibo-red);
+}
+
+.ts-align__load:disabled {
+  cursor: progress;
+}
+
+.ts-align__load svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}
+
+.ts-align__load small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.ts-align__status {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.ts-align__status:empty {
+  display: none;
+}
+
+/* The sensor slider, with the sensors' names under it at their stops. */
+.ts-align__sensors {
+  margin-top: 0.4rem;
+}
+
+.ts-align__wipe {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--cmu-iron-gray);
+}
+
+.ts-align__ticks {
+  display: flex;
+  margin-top: 0.1rem;
+}
+
+.ts-align__ticks > span {
+  flex: 1 1 0;
+  text-align: center;
+}
+
+.ts-align__ticks > span:first-child {
+  text-align: left;
+}
+
+.ts-align__ticks > span:last-child {
+  text-align: right;
+}
+
+.ts-align__ticks button {
+  padding: 0.1rem 0;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 125ms;
+}
+
+.ts-align__ticks button::before {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.25rem;
+  vertical-align: 0.02rem;
+  background-color: var(--ts-tick);
+  border-radius: 50%;
+  content: "";
+}
+
+.ts-align__ticks button:hover,
+.ts-align__ticks [aria-current="true"] button {
+  color: var(--md-default-fg-color);
+}
+
+/* Time and switches; as .ts-map__bar, lines break between groups first. */
+.ts-align__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.ts-align__time {
+  display: flex;
+  flex: 1 1 16rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ts-align__scrub {
+  flex: 1;
+  min-width: 6rem;
+  margin: 0;
+  accent-color: var(--cmu-iron-gray);
+}
+
+.ts-align__clock {
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ts-align__play {
+  display: flex;
+  padding: 0.15rem;
+  color: var(--cmu-white);
+  background-color: var(--ts-align-accent);
+  border-radius: 0.1rem;
+  cursor: pointer;
+  transition: opacity 125ms;
+}
+
+.ts-align__play:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.ts-align__play svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentcolor;
+}
+
+.ts-align__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  align-items: center;
+}
+
+/* As .ts-map__switch. */
+.ts-align__switch {
+  display: flex;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.1rem;
+}
+
+.ts-align__switch button {
+  padding: 0.1rem 0.45rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 125ms, background-color 125ms;
+}
+
+.ts-align__switch button:hover {
+  color: var(--md-default-fg-color);
+}
+
+.ts-align__switch button[aria-pressed="true"] {
+  color: var(--cmu-white);
+  background-color: var(--ts-align-accent);
+}
+
+.md-typeset .ts-align__note {
+  margin: 0.3rem 0 0;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.ts-align__offsets {
+  font-variant-numeric: tabular-nums;
+}

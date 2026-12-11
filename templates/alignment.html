@@ -1,0 +1,79 @@
+{#- Alignment section: 20 s of one recording with every sensor drawn on
+    the left RGB camera's pixel grid, two at a time either side of a wipe
+    line, and the RGB panoptic outlines (or every layer's edges) over both,
+    so a misaligned sensor shows as outlines that break at the line. Under
+    the view, a slider moves the line through the sensors (in `sensors`
+    order) and another moves through time. Until the visitor loads the
+    video, the view is one frame at full size with a button to load it.
+    A loupe follows the pointer; paused on a frame that has a full-size
+    still (every 10th), it magnifies that rather than the video.
+    All of it is driven by docs/javascripts/alignment.js, which fetches
+    nothing until the section nears the viewport.
+
+    `section` is data/alignment.yaml (see main.py), with `recording` and
+    `window` (shown under the view), `src` (the media's directory, relative
+    to `docs/`, from assets/scripts/alignment_media.py), `size` (of its
+    video), `sensors` (`id`, `name` and `color`, a `--cmu-*` brand color)
+    and `start` (where the slider starts). -#}
+{%- set n = section.sensors | length %}
+<div class="ts-align" data-ts-align data-src="{{ section.src | url }}"
+  data-start="{{ section.start[0] + section.start[1] }}">
+  <div class="ts-align__view">
+    <canvas class="ts-align__canvas" width="960" height="600" role="img"
+      aria-label="Two sensors of the same frame, either side of a line"></canvas>
+    <canvas class="ts-align__loupe" width="200" height="200"
+      aria-hidden="true" hidden></canvas>
+    <button class="ts-align__load" type="button" hidden>
+      {{- icon("material/movie-open-outline") }} Load 20 s
+      <small>{{ section.size }}</small>
+    </button>
+    <span class="ts-align__status" role="status"></span>
+  </div>
+  <div class="ts-align__sensors">
+    <input class="ts-align__wipe" type="range" min="0" max="{{ n - 1 }}"
+      step="0.002" value="{{ section.start[0] + section.start[1] }}"
+      aria-label="Sensors either side of the line">
+    <div class="ts-align__ticks">
+      {% for s in section.sensors %}
+        <span data-id="{{ s.id }}" style="--ts-tick: var(--cmu-{{ s.color }})">
+          <button type="button" data-index="{{ loop.index0 }}">
+            {{- s.name }}</button></span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ts-align__bar">
+    <div class="ts-align__time">
+      <button class="ts-align__play" type="button" disabled
+        title="Play" aria-label="Play">
+        <span class="ts-align__icon-play">{{ icon("material/play") }}</span>
+        <span class="ts-align__icon-pause" hidden>
+          {{- icon("material/pause") }}</span>
+      </button>
+      <input class="ts-align__scrub" type="range" min="0" max="199" value="100"
+        disabled aria-label="Time">
+      <span class="ts-align__clock">10.0 s</span>
+    </div>
+    <div class="ts-align__controls">
+      <div class="ts-align__switch ts-align__overlay" role="group"
+        aria-label="Over the sensors">
+        <button type="button" data-value="outlines"
+          aria-pressed="true">Outlines</button>
+        <button type="button" data-value="edges"
+          aria-pressed="false">Edges</button>
+        <button type="button" data-value="none"
+          aria-pressed="false">None</button>
+      </div>
+      <div class="ts-align__switch ts-align__magnify" role="group"
+        aria-label="Loupe">
+        <button type="button" data-value="on" aria-pressed="true"
+          title="Magnify 4× under the pointer">Loupe</button>
+        <button type="button" data-value="off"
+          aria-pressed="false">Off</button>
+      </div>
+    </div>
+  </div>
+  <p class="ts-align__note">
+    {{ section.recording }}, {{ section.window }}.
+    <span class="ts-align__offsets"></span>
+  </p>
+</div>

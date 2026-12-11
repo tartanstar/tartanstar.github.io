@@ -18,10 +18,12 @@ extra_css = [
   "stylesheets/header.css",
   "stylesheets/footer.css",
   "stylesheets/landing.css",
+  "stylesheets/alignment.css",
 ]
 
 extra_javascript = [
   "javascripts/trajectory.js",
+  "javascripts/alignment.js",
 ]
 
 [project.theme]
@@ -76,12 +78,13 @@ on_error_fail = true
 [project.plugins.minify]
 minify_js = true
 minify_css = true
-js_files = ["javascripts/trajectory.js"]
+js_files = ["javascripts/trajectory.js", "javascripts/alignment.js"]
 css_files = [
   "stylesheets/brand.css",
   "stylesheets/header.css",
   "stylesheets/footer.css",
   "stylesheets/landing.css",
+  "stylesheets/alignment.css",
 ]
 
 [project.markdown_extensions]

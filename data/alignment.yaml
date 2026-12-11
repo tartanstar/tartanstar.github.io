@@ -1,0 +1,22 @@
+# Alignment section of the landing page, rendered by templates/alignment.html
+# (see there for the fields): 20 s of one recording with every sensor drawn
+# on the left RGB camera's pixel grid, a wipe between two at a time. The
+# media in `src` are from assets/scripts/alignment_media.py, whose input
+# frames come from the sync check pipeline: extrinsics are the target-based
+# calibration with the targetless corrections applied, and every frame
+# time is a capture time from the corrected stamps.
+recording: 2026-10-24-12-17-07
+window: 15:00 to 15:20
+src: alignment
+size: 12.2 MB
+# Left to right along the sensor slider; `id` is a layer of
+# alignment_media.py, `color` a `--cmu-*` brand color (as data/sensors.yaml).
+sensors:
+  - { id: lidar_depth, name: Lidar range, color: teal-thread }
+  - { id: lidar_int, name: Lidar intensity, color: iron-gray }
+  - { id: rgb, name: RGB, color: gold-thread }
+  - { id: thermal, name: Thermal, color: scots-rose }
+  - { id: events, name: Event, color: green-thread }
+# The slider starts between these two (an index into `sensors`, and how far
+# from it to the next, 0 to 1).
+start: [2, 0.5]
