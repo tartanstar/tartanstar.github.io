@@ -37,7 +37,9 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 ## Obtaining the dataset { #download }
 
-The Tartan* dataset is not yet publicly available.
+The Tartan* dataset is not yet publicly available; we anticipate a public release in mid 2027.
+
+[Notify me when available](https://forms.gle/J8fNyGCeSzCJaDKG7){ .md-button }
 
 ## Citation
 
