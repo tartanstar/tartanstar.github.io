@@ -37,11 +37,7 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 ## Check the alignment { #alignment }
 
-<<<<<<< HEAD
 Every sensor drawn in the left RGB camera's pixels. Drag the line between sensors; the outlines should not break at it.
-=======
-Every sensor drawn on the left RGB camera's pixels at the same instant. Slide between them: the outlines stay put.
->>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
 
 {{ section("alignment") }}
 
