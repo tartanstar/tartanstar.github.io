@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 /* Alignment section (templates/alignment.html). Controls follow the
    trajectories section's (.ts-map__* in landing.css). */
+=======
+/* Alignment section (templates/alignment.html). Everything is under
+   .ts-align; controls follow the trajectories section's (.ts-map__bar,
+   .ts-map__switch, .ts-map__load in landing.css). */
+>>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
 .ts-align {
   --ts-align-accent: var(--cmu-carnegie-red);
 
@@ -17,6 +23,10 @@
   overflow: hidden;
   background-color: #101720;
   border-radius: 0.1rem;
+<<<<<<< HEAD
+=======
+  touch-action: pan-y;
+>>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
 }
 
 .ts-align__canvas {
@@ -27,6 +37,80 @@
   height: 100%;
 }
 
+<<<<<<< HEAD
+=======
+.ts-align__loupe {
+  position: absolute;
+  width: 10rem;
+  height: 10rem;
+  border: 0.1rem solid var(--cmu-white);
+  border-radius: 50%;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.ts-align__loupe[hidden],
+.ts-align__load[hidden],
+.ts-align__icon-play[hidden],
+.ts-align__icon-pause[hidden] {
+  display: none;
+}
+
+/* As .ts-map__load. */
+.ts-align__load {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cmu-white);
+  white-space: nowrap;
+  background-color: var(--cmu-carnegie-red);
+  border-radius: 0.1rem;
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: background-color 125ms;
+}
+
+.ts-align__load:hover,
+.ts-align__load:focus-visible {
+  background-color: var(--cmu-skibo-red);
+}
+
+.ts-align__load:disabled {
+  cursor: progress;
+}
+
+.ts-align__load svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}
+
+.ts-align__load small {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.ts-align__status {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.ts-align__status:empty {
+  display: none;
+}
+
+>>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
 /* The sensor slider, with the sensors' names under it at their stops. */
 .ts-align__sensors {
   margin-top: 0.4rem;
@@ -79,7 +163,11 @@
 }
 
 .ts-align__ticks button:hover,
+<<<<<<< HEAD
 .ts-align__ticks button[aria-current="true"] {
+=======
+.ts-align__ticks [aria-current="true"] button {
+>>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
   color: var(--md-default-fg-color);
 }
 
@@ -167,6 +255,7 @@
   background-color: var(--ts-align-accent);
 }
 
+<<<<<<< HEAD
 /* A bar control in the colors of .ts-map__load. */
 .ts-align__load {
   display: flex;
@@ -207,4 +296,14 @@
 .ts-align__load small {
   font-weight: 400;
   opacity: 0.75;
+=======
+.md-typeset .ts-align__note {
+  margin: 0.3rem 0 0;
+  font-size: 0.65rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.ts-align__offsets {
+  font-variant-numeric: tabular-nums;
+>>>>>>> 3c5079799be7d379080ec16a9293252f1921ebde
 }
