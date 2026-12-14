@@ -1,7 +1,7 @@
 /* Alignment section (templates/alignment.html). The media are one video
    whose frames are a grid of every layer; the view crops two layers out of
    it, either side of the wipe line. Before the video is loaded, a still of
-   one frame of the grid stands in for it. */
+   one frame of the grid, at full size, stands in for it. */
 (() => {
   const setup = (root) => {
     const $ = (s) => root.querySelector(s);
@@ -24,20 +24,22 @@
     let src = null; // the poster, then the video
     let outlines = true;
 
-    // Layer `id` of the current frame, columns x0 to x1 of the view.
+    // Layer `id` of the current frame, columns x0 to x1 of the view. The
+    // view is at the poster's scale; the video's grid is `M.scale` smaller.
     const blit = (id, x0, x1) => {
+      const f = src === vid ? 1 / M.scale : 1;
       const i = M.layers.indexOf(id);
-      const sx = (i % M.cols) * M.tile[0];
-      const sy = Math.floor(i / M.cols) * M.pitch;
-      cx.drawImage(src, sx + x0, sy, x1 - x0, M.tile[1], x0, 0, x1 - x0,
-        M.tile[1]);
+      const sx = (i % M.cols) * M.tile[0] * M.scale;
+      const sy = Math.floor(i / M.cols) * M.pitch * M.scale;
+      cx.drawImage(src, (sx + x0) * f, sy * f, (x1 - x0) * f, cv.height * f,
+        x0, 0, x1 - x0, cv.height);
     };
 
     // The slider runs from sensor i to i + 1; the line follows it, with
     // the sensor it moves toward on the left.
     const draw = () => {
       if (!src) return;
-      const W = M.tile[0];
+      const W = cv.width;
       const s = +wipe.value;
       const i = Math.min(ids.length - 2, Math.floor(s));
       const x = Math.round((s - i) * W);
@@ -50,7 +52,7 @@
       }
       if (x > 0 && x < W) {
         cx.fillStyle = "#fff";
-        cx.fillRect(x - 0.5, 0, 1, M.tile[1]);
+        cx.fillRect(x - 1, 0, 2, cv.height);
       }
       ticks.forEach((b, j) =>
         b.setAttribute("aria-current", String(j === Math.round(s))));
@@ -128,8 +130,8 @@
         .then((r) => r.json())
         .then((m) => {
           M = m;
-          cv.width = M.tile[0];
-          cv.height = M.tile[1];
+          cv.width = M.tile[0] * M.scale;
+          cv.height = M.tile[1] * M.scale;
           scrub.max = M.frames - 1;
           scrub.value = M.poster;
           const im = new Image();
