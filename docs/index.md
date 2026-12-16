@@ -35,6 +35,10 @@ Tartan* combines conventional sensors (Stereo RGB and 128-beam lidar) with under
 
 {{ section("trajectory") }}
 
+## Check the alignment { #alignment }
+
+{{ section("alignment") }}
+
 ## Obtaining the dataset { #download }
 
 The Tartan* dataset is not yet publicly available; we anticipate a public release in mid 2027.

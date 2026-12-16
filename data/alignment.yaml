@@ -1,0 +1,14 @@
+# Alignment section (templates/alignment.html): 20 s of recording
+# 2026-10-24-12-17-07 (15:00 to 15:20). `src` holds the media from
+# assets/scripts/alignment_media.py.
+src: alignment
+# In the order of the selectors. `id` is a layer of alignment_media.py.
+sensors:
+  - { id: lidar_depth, name: Lidar range }
+  - { id: lidar_int, name: Lidar intensity }
+  - { id: rgb, name: RGB }
+  - { id: thermal, name: Thermal }
+  - { id: events, name: Event }
+# The sensors shown at first.
+left: rgb
+right: thermal
